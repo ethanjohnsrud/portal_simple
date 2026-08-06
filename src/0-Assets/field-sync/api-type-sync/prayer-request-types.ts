@@ -1,0 +1,49 @@
+/********* ONLY DEPENDENCIES FROM DIRECTORY: /field-sync/ *********/
+
+import { PrayerRequestTagEnum } from '../input-config-sync/prayer-request-field-config'
+import { ProfileListItem } from './profile-types'
+import { CircleListItem } from './circle-types'
+
+
+/****************************************************************************************
+*                   PRAYER REQUEST TYPES                                                *
+* Sync across all repositories: server, portal, mobile                                  *
+* Server: Additional Types Declared in: 1-api/5-prayer-request/prayer-request-types.mts *
+* Portal:                                                                               *
+* Mobile:                                                                               *
+*****************************************************************************************/
+
+export interface PrayerRequestListItem {
+    prayerRequestID:number,
+    requestorID: number,
+    requestorProfile:ProfileListItem, 
+    topic:string,
+    description:string,
+    tagList:PrayerRequestTagEnum[],
+    prayerCountRecipient:number,
+    prayerCount:number,
+    createdDT:string,
+    modifiedDT:string
+}
+
+export interface PrayerRequestCommentListItem {
+    commentID: number,
+    prayerRequestID: number,
+    commenterProfile: ProfileListItem, 
+    message: string,
+    likeCount: number,
+    isLikedByRecipient: boolean,
+    createdDT:string,
+    prayerRequest?:PrayerRequestListItem
+}
+
+export interface PrayerRequestResponseBody extends PrayerRequestListItem{
+    isOnGoing: boolean,
+    isResolved: boolean,
+    expirationDate: string,
+
+    commentList?: PrayerRequestCommentListItem[],
+    userLikedList?: ProfileListItem[],
+    userRecipientList?: ProfileListItem[],
+    circleRecipientList?: CircleListItem[],
+}

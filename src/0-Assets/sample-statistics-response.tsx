@@ -1,0 +1,101 @@
+import { getFutureDate } from "../1-Utilities/dateFormat";
+import { AdminStatsResponse } from "./field-sync/api-type-sync/utility-types.mjs";
+import { ENVIRONMENT_TYPE } from "./field-sync/input-config-sync/inputField";
+import { ModelSourceEnvironmentEnum, RoleEnum } from "./field-sync/input-config-sync/profile-field-config";
+
+
+
+export const STATISTICS_RESPONSE:AdminStatsResponse = {
+    generatedDT: getFutureDate(new Date()).toISOString(),
+    runtimeDurationMS: 184,
+    environment: ENVIRONMENT_TYPE.DEVELOPMENT,
+    modelSourceEnvironment: ModelSourceEnvironmentEnum.DEVELOPMENT,
+    databaseUsageMap: {
+        user: {
+            totalRows: 560,
+            created24Hours: 21,
+            created7Days: 49,
+            created30Days: 112,
+            modified24Hours: 17,
+            modified7Days: 61,
+            modified30Days: 127,
+        },
+        prayerRequest: {
+            totalRows: 547,
+            created24Hours: 18,
+            created7Days: 44,
+            created30Days: 101,
+            modified24Hours: 23,
+            modified7Days: 68,
+            modified30Days: 139,
+        },
+        prayerCount: {
+            totalRows: 593,
+            created24Hours: 31,
+            created7Days: 79,
+            created30Days: 164,
+            modified24Hours: 27,
+            modified7Days: 91,
+            modified30Days: 188,
+        },
+        circle: {
+            totalRows: 286,
+            created24Hours: 13,
+            created7Days: 36,
+            created30Days: 84,
+            modified24Hours: 19,
+            modified7Days: 57,
+            modified30Days: 121,
+        },
+        content: {
+            totalRows: 418,
+            created24Hours: 16,
+            created7Days: 42,
+            created30Days: 96,
+            modified24Hours: 25,
+            modified7Days: 73,
+            modified30Days: 151,
+        },
+    },
+    userStats: {
+        totalRows: 560,
+        created24Hours: 21,
+        created7Days: 49,
+        created30Days: 112,
+        modified24Hours: 17,
+        modified7Days: 61,
+        modified30Days: 127,
+        emailVerified: 472,
+        walkLevelMap: {
+            2: 78,
+            4: 96,
+            6: 154,
+            8: 127,
+            10: 105,
+        },
+        roleMap: {
+            [RoleEnum.REPORTED]: 12,
+            [RoleEnum.INACTIVE]: 15,
+            [RoleEnum.DEMO_USER]: 47,
+            [RoleEnum.USER]: 84,
+            [RoleEnum.TEST_USER]: 52,
+            [RoleEnum.ADMIN]: 18,
+        },
+        unassignedUsers: 56,
+    },
+    partnershipStats: {
+        totalUsers: 560,
+        usersInPartnerships: 326,
+        unassignedPartners: 57,
+        partnerships: 187,
+        pendingPartnerships: 43,
+        availablePartners: 149,
+        availablePartnerCapacity: 284,
+        filledPartnerCapacity: 372,
+        newUserAverageWaitTimeHours: 38.5,
+        wait24Hours: 41,
+        wait7Days: 19,
+        acceptedLastWeek: 26,
+        acceptedLastMonth: 93,
+    },
+};
