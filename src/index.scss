@@ -1,13 +1,4 @@
-$background: white;
-$red: #B12020;
-$blue: #62D0F5;
-$blue-dark: #003f89;
-$gray-dark: #303030;
-$gray-light: #A9A9A9;
-$t-black: rgba(0, 0, 0, 0.7);
-$t-black-dark: rgba(0, 0, 0, 0.9);
-$t-white: rgba(255, 255, 255, 0.2);
-$radius: 4px;
+@import './variables.scss';
 
 $page-height: 100vh;
 
@@ -16,28 +7,20 @@ $screen-tablet-width: 768px;
 $screen-laptop-width: 991px;
 $screen-desktop-width: 1200px;
 
+* {
+  box-sizing: border-box;
+}
+
 html {
-  font-size: 22px;
-  color: black;
-  font-family: 'Roboto';
+  font-size: 16px;
+  color: $color-black;
+  font-family: $font-family-base;
   font-weight: 300;
   letter-spacing: 0.04rem;
-  background-color: $background;
+  background-color: $bg-surface;
 
   scroll-behavior: smooth;
   overflow-x: hidden;
-
-  @media screen and (max-width: $screen-desktop-width) {
-    font-size: 15px;
-  }
-
-  @media screen and (max-width: $screen-laptop-width) {
-    font-size: 14px;
-  }
-
-  @media screen and (max-width: $screen-mobile-width) {
-    font-size: 12px;
-  }
 }
 
 body {
@@ -78,6 +61,16 @@ body {
   @include HIDE-ON-TABLET;
 }
 
+@mixin HIDE-ON-LAPTOP {
+  @media screen and (max-width: $screen-laptop-width) {
+    @include HIDE;
+  }
+}
+
+.hide-laptop {
+  @include HIDE-ON-LAPTOP;
+}
+
 
 /* ELEMENT DEFAULTS */
 div,
@@ -92,7 +85,7 @@ h6,
 p {
   background-color: transparent;
   border: none;
-  border-radius: $radius;
+  border-radius: $radius-xs;
   font-weight: 300;
   margin: 0.3rem 0;
 }
@@ -105,16 +98,16 @@ div {
 button {
   margin: 1.0rem auto;
   padding: 0.3rem 1.0rem;
-  font-family: 'EB Garamond';
+  font-family: $font-family-title;
   font-weight: 600;
   font-size: 1.3rem;
   cursor: pointer;
 
-  background-color: $red;
-  color: white;
+  background-color: $color-primary;
+  color: $color-white;
 
   &:hover {
-    background-color: $blue;
+    background-color: $color-secondary;
   }
 }
 
@@ -124,46 +117,46 @@ NavLink, Link {
 
 h1,
 .header {
-  font-family: 'Playfair Display';
+  font-family: $font-family-heading;
   font-weight: 700;
   font-size: 2.0rem;
-  color: $red;
+  color: $color-primary;
 }
 
 h2,
 .sub-header {
-  font-family: 'Playfair Display';
+  font-family: $font-family-heading;
   font-weight: 600;
   font-size: 1.50rem;
-  color: $red;
+  color: $color-primary;
 }
 
 h3,
 h4,
 label,
 .title {
-  font-family: 'EB Garamond';
+  font-family: $font-family-title;
   font-weight: 500;
   font-size: 1.15rem;
-  color: $blue;
+  color: $color-secondary;
 }
 
 h4, h5 {
-  color: $red;
+  color: $color-primary;
 }
 
 h5,
 h6,
 p,
 .text {
-  font-family: 'Roboto';
+  font-family: $font-family-base;
   font-weight: 300;
   font-size: 1.0rem;
-  color: black;
+  color: $color-black;
 }
 
 h6 {
-  color: $blue;
+  color: $color-secondary;
 }
 
 
@@ -172,12 +165,12 @@ input, select, textarea {
   text-align: left;
   margin: 0.25rem 0;
   padding: 0.15rem 0.7rem;
-  border: 1px solid $blue;
-  border-radius: 4px;
-  font-family: 'Roboto';
+  border: 1px solid $color-secondary;
+  border-radius: $radius-xs;
+  font-family: $font-family-base;
   font-weight: 300;
   font-size: 0.9rem;
-  background-color: white;
+  background-color: $color-white;
 
 
 
@@ -185,12 +178,12 @@ input, select, textarea {
 
 input, textarea {
     border: none;
-    border-bottom: 1px solid $blue;
-    border-radius: 0;
+    border-bottom: 1px solid $color-secondary;
+    border-radius: $radius-none;
 
     &:hover, &:active, &:focus {
-        border: 1px solid $blue;
-        border-radius: 4px;
+        border: 1px solid $color-secondary;
+        border-radius: $radius-xs;
         outline: none;
     }
 }
@@ -210,13 +203,13 @@ textarea {
   top: 0;
   width: 100vw;
   height: 100vh;
-  background-color: $t-black;
+  background-color: $overlay;
 
   .center-absolute-inside {
-    background-color: white;
+    background-color: $bg-surface;
     padding: 2.0rem;
-    border-radius: calc(2 * $radius);
-    box-shadow: calc(3 * $radius) calc(4 * $radius) $t-black;
+    border-radius: calc(2 * $radius-xs);
+    box-shadow: calc(3 * $radius-xs) calc(4 * $radius-xs) $overlay;
     min-width: 40vw;
     max-width: min(700px, 80vw);
     max-height: 80vh;
@@ -233,14 +226,14 @@ textarea {
 
 .alternative-button {
   background-color: transparent;
-  color: $blue;
+  color: $color-secondary;
   font-size: 0.9em;
   min-width: 15rem;
 
   &:hover {
-      color: white;
-      background-color: $blue;
-      border: 1px solid $blue;
+      color: $color-white;
+      background-color: $color-secondary;
+      border: 1px solid $color-secondary;
   }
 }
 
@@ -248,7 +241,7 @@ textarea {
   display: grid;
   grid-auto-flow: column;
   align-items: baseline;
-  color: $blue;
+  color: $color-secondary;
   background: none;
   border: none;
   margin: 0;
@@ -267,24 +260,24 @@ textarea {
   }
 
   &:hover {
-    background: $blue;
+    background: $color-secondary;
     cursor: pointer;
 
     .icon-button-icon, .icon-button-label {
-      color: white;
+      color: $color-white;
     }
   }
 }
 
 .circle-image, .thumbnail-image {
   object-fit: contain;
-  border-radius: calc(2 * $radius);
+  border-radius: calc(2 * $radius-xs);
   margin: 0 auto 1.0rem auto;
 }
 
 .profile-image {
   object-fit: contain;
-  border-radius: 50%;
+  border-radius: $radius-circle;
   margin: auto;
 }
 
@@ -304,7 +297,7 @@ textarea {
     border-color: transparent;
   }
   50% {
-    border-color: $t-white;
+    border-color: $overlay-light;
   }
 }
 
@@ -313,7 +306,7 @@ textarea {
     border-color: transparent;
   }
   50% {
-    border-color: $blue;
+    border-color: $color-secondary;
   }
 }
 

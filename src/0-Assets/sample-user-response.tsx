@@ -181,23 +181,23 @@ export const PARTNER_CARD_ACTIONS:SimpleActionReference[] = [
 const CIRCLES:CircleListItem[] = [CIRCLE_1, CIRCLE_2, CIRCLE_3, CIRCLE_4];
 
 const CIRCLE_INVITES:CircleListItem[] = [
-    { ...CIRCLE_1, status: CircleStatusEnum.INVITE },
     { ...CIRCLE_2, status: CircleStatusEnum.INVITE },
+    { ...CIRCLE_1, status: CircleStatusEnum.INVITE },
     { ...CIRCLE_3, status: CircleStatusEnum.INVITE },
     { ...CIRCLE_4, status: CircleStatusEnum.INVITE },
 ];
 
 const CIRCLE_REQUESTS:CircleListItem[] = [
-    { ...CIRCLE_1, status: CircleStatusEnum.REQUEST },
-    { ...CIRCLE_2, status: CircleStatusEnum.REQUEST },
     { ...CIRCLE_3, status: CircleStatusEnum.REQUEST },
     { ...CIRCLE_4, status: CircleStatusEnum.REQUEST },
+    { ...CIRCLE_1, status: CircleStatusEnum.REQUEST },
+    { ...CIRCLE_2, status: CircleStatusEnum.REQUEST },
 ];
 
 export const CIRCLE_CARD_ACTIONS:SimpleActionReference[] = [
     { referenceID: CIRCLE_1.circleID, action: SIMPLE_ACTIONS.JOIN },
     { referenceID: CIRCLE_2.circleID, action: SIMPLE_ACTIONS.JOIN },
-    { referenceID: CIRCLE_3.circleID, action: SIMPLE_ACTIONS.SEARCH_NEW_CIRCLE },
+    { referenceID: CIRCLE_3.circleID, action: SIMPLE_ACTIONS.JOIN },
     { referenceID: CIRCLE_4.circleID, action: SIMPLE_ACTIONS.JOIN },
 ];
 
@@ -205,7 +205,7 @@ const CIRCLE_ANNOUNCEMENTS:CircleAnnouncementListItem[] = [
     {
         announcementID: 301,
         circleID: CIRCLE_1.circleID,
-        message: "Welcome to our team! We're excited to have a new member joining us.",
+        message: 'Welcome to our team! We\'re excited to have a new member joining us.',
         startDate: getFutureDate(new Date(), -8).toISOString(),
         endDate: getFutureDate(new Date(), 6).toISOString(),
     },

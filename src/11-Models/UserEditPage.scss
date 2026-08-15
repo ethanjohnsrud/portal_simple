@@ -1,0 +1,64 @@
+@import '../index.scss';
+
+/* Responsive Edit Profile */
+#edit-profile {
+    @media screen and (max-width: $screen-tablet-width) {
+        flex-direction: column;
+        height: $page-height;
+        overflow-y: auto;
+
+        form {
+            width: 100%;
+            max-width: none;
+            margin: 1.0rem 0;
+            padding: 0 1.0rem;
+            overflow-y: visible;
+        }
+
+        .form-header-detail-box {
+            justify-content: center;
+        }
+
+        #search-side-component {
+            flex: none;
+            width: 100%;
+            height: auto;
+            margin: 0 0 1.0rem 0;
+            overflow: visible;
+
+            #search-header {
+                padding: 0 1.0rem;
+            }
+
+            #search-list {
+                height: auto;
+                max-height: none;
+                overflow-y: visible;
+                border-left: none;
+                border-top: 2px solid $color-secondary;
+            }
+        }
+    }
+
+    @media screen and (max-width: $screen-mobile-width) {
+        height: $page-height;
+        overflow-y: auto;
+
+        form {
+            padding: 0 1.0rem;
+        }
+
+        .form-header-detail-box {
+            justify-content: center;
+        }
+
+        #search-side-component #search-header {
+            padding: 0 1.0rem;
+        }
+
+        #search-side-component #search-list {
+            max-height: none;
+            overflow-y: visible;
+        }
+    }
+}

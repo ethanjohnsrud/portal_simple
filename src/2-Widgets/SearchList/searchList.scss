@@ -16,8 +16,8 @@
         flex-direction: column;
 
         #search-header-menu {
-            background-color: $red;
-            color: white;
+            background-color: $color-primary;
+            color: $color-white;
             font-weight: 700;
             border: none;
 
@@ -31,12 +31,12 @@
 
             option {
                 font-weight: 500;
-                background-color: white;
-                color: black;
+                background-color: $bg-surface;
+                color: $color-black;
                 padding: 0.3rem;
 
                 &:hover, &:active {
-                    background-color: $blue;
+                    background-color: $color-secondary;
                     cursor: pointer;
                     
                 }
@@ -69,13 +69,13 @@
                 option {
                     // font-size: 0.6em;
                     font-weight: 500;
-                    background-color: white;
-                    color: $blue;
+                    background-color: $bg-surface;
+                    color: $color-secondary;
                     padding: 0.3rem;
                     text-align: center;
     
                     &:hover, &:active {
-                        background-color: $blue;
+                        background-color: $color-secondary;
                         cursor: pointer;
                         
                     }
@@ -96,24 +96,24 @@
 
 
     .search-item-alternative-button, .search-item-primary-button {
-        font-family: 'Roboto';
+        font-family: $font-family-base;
         font-weight: 400;
         font-size: 0.7em;
         padding: 0.15rem 0.5rem;
         margin: 0 0.5rem;
-        background-color: white;
-        color: $blue;
+        background-color: $bg-surface;
+        color: $color-secondary;
         border: 1px solid transparent;
         white-space: nowrap;
 
         &:hover {
-            color: white;
-            background-color: $blue;
+            color: $color-white;
+            background-color: $color-secondary;
             border: 1px solid transparent;
         }
     }
 
     .search-item-primary-button {
-        border-color: $blue;
+        border-color: $color-secondary;
     }
 }

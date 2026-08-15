@@ -1,0 +1,185 @@
+@import '../../index.scss';
+
+.partners-card {
+    flex: 1;
+    @include surface($bg-surface, $radius-md, $shadow-sm);
+    padding: 20px;
+
+    .partners-header {
+        @include flex-between;
+        margin-bottom: 16px;
+    }
+
+    .partners-title {
+        font-family: $font-family-base;
+        font-weight: 500;
+        font-size: 1.5rem;
+        color: $color-primary;
+        margin: 0;
+    }
+
+    .view-all-btn {
+        background: $color-success-light;
+        color: $color-success;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        border: none;
+        border-radius: $radius-xl;
+        padding: 6px 14px;
+        margin: 0;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .partner-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .partner-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid $color-border;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .partner-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: $radius-circle;
+            background: $gradient-avatar-purple;
+            flex-shrink: 0;
+        }
+
+        .partner-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .partner-name {
+            font-weight: 600;
+            color: $color-text;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .partner-date {
+            font-size: 0.75rem;
+            color: $color-text-muted;
+        }
+
+        .partner-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .pending-badge {
+            border: 1px solid $color-border-dark;
+            color: $color-text-muted;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: $radius-xl;
+            white-space: nowrap;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .decline-btn,
+        .view-contract-btn,
+        .partners-btn {
+            padding: 6px 12px;
+            border-radius: $radius-sm;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            white-space: nowrap;
+            margin: 0;
+        }
+
+        .decline-btn {
+            background: $bg-surface;
+            border: 1px solid $color-primary;
+            color: $color-primary;
+        }
+
+        .view-contract-btn {
+            background: $color-secondary;
+            color: $color-white;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            svg {
+                width: 12px;
+                height: 12px;
+            }
+        }
+
+        .partners-btn {
+            background: $color-secondary-light;
+            border-radius: $radius-pill;
+            color: $color-secondary;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            svg {
+                width: 12px;
+                height: 12px;
+            }
+        }
+    }
+
+    @media screen and (max-width: $screen-tablet-width) {
+        .partner-list {
+            flex-direction: row;
+            overflow-x: auto;
+            gap: 16px;
+            padding-bottom: 10px;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        .partner-item {
+            flex-shrink: 0;
+            width: 320px;
+            border: 1px solid $color-border;
+            border-bottom: 1px solid $color-border;
+            border-radius: $radius-lg;
+            padding: 14px;
+        }
+    }
+
+    @media screen and (max-width: $screen-mobile-width) {
+        .partner-list {
+            flex-direction: column;
+            overflow-x: visible;
+            gap: 0;
+        }
+
+        .partner-item {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid $color-border;
+            border-radius: $radius-none;
+            padding: 14px 0;
+        }
+    }
+}

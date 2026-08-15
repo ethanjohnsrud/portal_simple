@@ -7,8 +7,8 @@
     grid-auto-flow: column;
     justify-items: start;
     align-items: start;
-    background-color: $background;
-    color: black;
+    background-color: $bg-surface;
+    color: $color-black;
 
 
 
@@ -16,13 +16,14 @@
         z-index: 10;
         display: flex;
         flex-direction: column;
-        background-color: $gray-dark;
-        color: whitesmoke;
+        background-color: $color-text;
+        color: $color-white;
         width: min-content;
-        border-radius: 0;
+        border-radius: $radius-none;
         margin: 0;
         padding: 0.5rem 0;
         height: calc(100vh - 1.0rem);
+        @include HIDE-ON-LAPTOP;
 
         #app-menu {
             display: flex;
@@ -40,7 +41,7 @@
             text-decoration: none;
             margin: 0;
             padding: 0.15rem;
-            border-radius: 0;
+            border-radius: $radius-none;
 
             &.sub-page {
                 padding: 0 0.15rem;
@@ -59,12 +60,12 @@
 
             .page-label {
                 grid-column: 2;
-                font-family: 'EB Garamond';
+                font-family: $font-family-title;
                 font-weight: 500;
                 font-size: 1rem;
                 text-decoration: none;
                 white-space: nowrap;
-                color:whitesmoke;
+                color: $color-white;
                 margin: auto 0;
                 margin-left: 0.25rem;
 
@@ -74,8 +75,8 @@
             }
 
             &.sub-page .page-label {
-                border-left: 2px solid $blue;
-                border-radius: 0;
+                border-left: 2px solid $color-secondary;
+                border-radius: $radius-none;
                 padding: 0.15rem 0.75rem;
                 font-size: 1.0rem;
             }
@@ -96,7 +97,7 @@
                         margin: auto;
                         padding: 0.1rem;
                         text-align: center;
-                        color: $blue;
+                        color: $color-secondary;
                     }
 
                     
@@ -112,26 +113,26 @@
             }
 
             &.active, &:hover {
-                background-color: $red;
+                background-color: $color-primary;
                 cursor: grab;
     
                 h1, h2, h3, h4, h5, h6, label, p, .page-label {
-                    color: white;
+                    color: $color-white;
                     cursor: grab;
                 }
 
                 .add-button-wrapper {
                     .add-button {
                         p {
-                            color: white;
+                            color: $color-white;
                         }
 
                         &:hover {
-                            background-color: white;
-                            border-radius: 50%;
+                            background-color: $color-white;
+                            border-radius: $radius-circle;
     
                             p {
-                                color: $red;
+                                color: $color-primary;
                                 cursor: pointer;
                             }
                         }
@@ -167,7 +168,7 @@
             min-height: calc($title-line-height * 2); //Match h1
 
             padding-bottom: 0.5rem;
-            border-bottom: 2px solid $t-white;
+            border-bottom: 2px solid $overlay-light;
 
             img {
                 width: $leading-column-width;
@@ -179,7 +180,7 @@
                 padding-right: 1.0rem;
                 justify-self: start;
                 align-self: center;
-                color: $blue;
+                color: $color-secondary;
                 text-decoration: none;
                 text-align: left;
                 font-size: $title-line-height;
@@ -194,11 +195,11 @@
             justify-self: flex-end;
             margin-top: auto;
             padding-top: 0.5rem;
-            border-top: 2px solid $t-white;
+            border-top: 2px solid $overlay-light;
 
             .profile-image {
                 margin: auto;
-                border-radius: 50%;
+                border-radius: $radius-circle;
                 box-shadow: none;
             }
 
@@ -214,13 +215,13 @@
 
                 h2 {
                     margin: 0;
-                    color: $blue;
+                    color: $color-secondary;
                     font-size: 1.15rem;
                 }
 
                 h5 {
                     margin: 0;
-                    color: white;
+                    color: $color-white;
                     font-size: 0.6rem;
                 }
             }
@@ -230,7 +231,7 @@
                 #profile-box-vertical {
                     
                     h2, h5 {
-                        color: white;
+                        color: $color-white;
                     }
                 }
             }
@@ -261,9 +262,9 @@
             margin: calc(-0.5 * $close-button-size) calc(-0.75 * $close-button-size) 0 auto;
             padding: 0;
 
-            border: 2px solid $t-white;
-            border-radius: 50%;
-            background-color: $gray-dark;
+            border: 2px solid $overlay-light;
+            border-radius: $radius-circle;
+            background-color: $color-text;
 
             p {
                 display: inline-block;
@@ -273,7 +274,7 @@
 
                 font-size: calc($close-button-size * 0.75);
                 font-weight: 900;
-                color: white;
+                color: $color-white;
 
                 &.less-than {
                     top: calc(-0.1 * $close-button-size);
@@ -292,10 +293,10 @@
             }
 
             &:hover {
-                background-color: $blue;
+                background-color: $color-secondary;
 
                 p {
-                    color: white;
+                    color: $color-white;
                 }
             }
         }
@@ -316,13 +317,13 @@
             bottom: 3.5rem;
             z-index: 5;
             width: max-content;
-            background-color: $t-black-dark;
+            background-color: $overlay-dark;
 
             .page {
                 grid-template-columns: $leading-column-width auto;
 
                 &:nth-child(n) {
-                        border-bottom: 1px solid $t-white;         
+                        border-bottom: 1px solid $overlay-light;         
                 }
             
                 &:last-child {
@@ -346,7 +347,7 @@
         margin: 0;
         height: $page-height;
         width: 100%;
-        border-radius: 0;
+        border-radius: $radius-none;
         overflow: hidden;
     }
 }

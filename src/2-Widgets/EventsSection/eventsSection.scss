@@ -1,0 +1,168 @@
+@import '../../index.scss';
+
+.events-section {
+    .events-grid {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media screen and (max-width: $screen-mobile-width) {
+            flex-direction: column;
+            overflow-x: visible;
+        }
+    }
+
+    .event-card {
+        flex: 0 0 280px;
+        background: $bg-surface;
+        border: 1px solid $color-border;
+        border-radius: $radius-lg;
+        box-shadow: $shadow-sm;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .event-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+
+        .event-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: $radius-circle;
+            object-fit: cover;
+            flex-shrink: 0;
+            margin: 0;
+            box-shadow: none;
+        }
+
+        .event-owner {
+            flex: 1;
+            font-weight: 600;
+            color: $color-text;
+            font-size: 0.875rem;
+        }
+
+        .event-share {
+            background: transparent;
+            border: none;
+            margin: 0;
+            padding: 4px;
+            cursor: pointer;
+            color: $color-text-muted;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+
+    .event-media {
+        position: relative;
+        padding: 0 14px;
+
+        .event-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            border-radius: $radius-md;
+        }
+
+        .event-title {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 0;
+            z-index: 1;
+            margin: 0;
+            padding: 8px 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1.3;
+            color: $color-white;
+            background: $overlay;
+            backdrop-filter: blur(6px);
+            border-radius: 0 0 $radius-md $radius-md;
+            @include line-clamp(2);
+        }
+    }
+
+    .event-body {
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+
+        .event-date {
+            font-size: 0.75rem;
+            color: $color-text-muted;
+        }
+
+        .event-description {
+            font-size: 0.75rem;
+            color: $color-text;
+            line-height: $line-height-snug;
+            margin: 0;
+            @include line-clamp(3);
+        }
+
+        .see-more {
+            background: transparent;
+            border: none;
+            margin: 0;
+            padding: 0;
+            color: $color-secondary;
+            font-family: $font-family-base;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+    }
+
+    .event-footer {
+        padding: 0 14px 14px;
+    }
+
+    .event-sign-up {
+        width: 100%;
+        padding: 10px;
+        margin: 0;
+        border: 1px solid $color-primary;
+        border-radius: $radius-md;
+        background: $bg-surface;
+        color: $color-primary;
+        font-family: $font-family-base;
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+    }
+
+    .event-card-primary .event-sign-up {
+        background: $color-primary;
+        color: $color-white;
+    }
+
+    @media screen and (max-width: $screen-mobile-width) {
+        .event-card {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+    }
+}
