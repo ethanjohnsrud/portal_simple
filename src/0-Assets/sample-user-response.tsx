@@ -460,3 +460,21 @@ export const SAMPLE_PROFILE_RESPONSE:ProfileResponse = {
     recommendedContentList: RECOMMENDED_CONTENT,
     contactList: [USER_2, USER_3, USER_4, USER_7],
 };
+
+export const getSampleProfileListItem = (userID:number):ProfileListItem|PartnerListItem|undefined => {
+    const profileList:(ProfileListItem|PartnerListItem)[] = [
+        ...(SAMPLE_PROFILE_RESPONSE.partnerList || []),
+        ...(SAMPLE_PROFILE_RESPONSE.partnerPendingUserList || []),
+        ...(SAMPLE_PROFILE_RESPONSE.partnerPendingPartnerList || []),
+        ...(SAMPLE_PROFILE_RESPONSE.contactList || []),
+        USER_1,
+        USER_2,
+        USER_3,
+        USER_4,
+        USER_5,
+        USER_6,
+        USER_7,
+    ];
+
+    return profileList.find((profile) => profile.userID === userID);
+};

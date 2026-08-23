@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import type { CircleListItem } from '../0-Assets/field-sync/api-type-sync/circle-types';
 import type { PrayerRequestListItem } from '../0-Assets/field-sync/api-type-sync/prayer-request-types';
 import type { NewPartnerListItem, PartnerListItem, ProfileListItem, ProfileResponse } from '../0-Assets/field-sync/api-type-sync/profile-types';
@@ -13,6 +14,7 @@ import SearchList from '../2-Widgets/SearchList/SearchList';
 import { SearchListKey, SearchListValue } from '../2-Widgets/SearchList/searchList-types';
 import { ProfileImage } from '../2-Widgets/ImageWidgets';
 import { SAMPLE_PROFILE_RESPONSE } from '../0-Assets/sample-user-response';
+import { openProfileDisplay } from '../1-Utilities/displayNavigation';
 
 import '../2-Widgets/Form/form.scss';
 
@@ -30,6 +32,8 @@ const createUserEditInputMap = (profile:ProfileResponse, fields:InputField[]):Ma
 };
 
 const UserEditPage = () => {
+    const location = useLocation();
+    const navigate = useNavigate();
     const userID:number = 1;
     const [userProfile, setUserProfile] = useState<ProfileResponse>(SAMPLE_PROFILE_RESPONSE);
 
@@ -136,7 +140,7 @@ const UserEditPage = () => {
      * REDIRECT LINKED UTILITIES *
      *****************************/
     const redirectToProfile = (redirectUserID:number):void => {
-        notify(`Profile ${redirectUserID} preview is unavailable in this build`, ToastStyle.INFO);
+        openProfileDisplay(navigate, location, redirectUserID);
     };
 
     const redirectToCircle = (redirectCircleID:number):void => {
