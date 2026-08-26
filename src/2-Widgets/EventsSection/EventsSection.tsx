@@ -24,8 +24,8 @@ const EventsSection = ({ events, avatarSrc }:EventsSectionProps) => {
     return (
         <div className='events-section'>
             <div className='events-grid'>
-                {events.map((event, index) => (
-                    <div key={event.eventID} className={`event-card${index === 0 ? ' event-card-primary' : ''}`}>
+                {events.map(event => (
+                    <div key={event.eventID} className='event-card'>
                         <div className='event-header'>
                             <ImageWidget src={avatarSrc} defaultImage={ImageDefaultEnum.PROFILE} className='event-avatar' />
                             <span className='event-owner'>John Moxely</span>

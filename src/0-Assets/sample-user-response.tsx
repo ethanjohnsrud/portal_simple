@@ -1,5 +1,5 @@
 import PROFILE_DEFAULT from '../0-Assets/default-images/profile-default.png';
-import type { CircleAnnouncementListItem, CircleEventListItem, CircleListItem } from '../0-Assets/field-sync/api-type-sync/circle-types';
+import type { AnnouncementListItem, CircleAnnouncementListItem, CircleEventListItem, CircleListItem } from '../0-Assets/field-sync/api-type-sync/circle-types';
 import type { ContentListItem } from '../0-Assets/field-sync/api-type-sync/content-types';
 import type { PrayerRequestCommentListItem, PrayerRequestListItem } from '../0-Assets/field-sync/api-type-sync/prayer-request-types';
 import type { PartnerListItem, ProfileListItem, ProfileResponse } from '../0-Assets/field-sync/api-type-sync/profile-types';
@@ -7,6 +7,7 @@ import { CircleStatusEnum } from '../0-Assets/field-sync/input-config-sync/circl
 import { ContentSourceEnum, ContentTypeEnum } from '../0-Assets/field-sync/input-config-sync/content-field-config';
 import { PrayerRequestTagEnum } from '../0-Assets/field-sync/input-config-sync/prayer-request-field-config';
 import { GenderEnum, ModelSourceEnvironmentEnum, PartnerStatusEnum, RoleEnum } from '../0-Assets/field-sync/input-config-sync/profile-field-config';
+import { AnnouncementType } from '../0-Assets/field-sync/api-type-sync/utility-types';
 import { getFutureDate } from '../1-Utilities/dateFormat';
 
 
@@ -109,35 +110,39 @@ export const CIRCLE_4:CircleListItem = {
     status: CircleStatusEnum.MEMBER,
 };
 
-//For now reuse CircleAnnouncementListItem
-const ACCOUNT_ANNOUNCEMENTS:CircleAnnouncementListItem[] = [
+const ACCOUNT_ANNOUNCEMENTS:AnnouncementListItem[] = [
     {
         announcementID: 1,
-        circleID: -1,
         message: 'Your account has been reported. While under review some features may be restricted.',
         startDate: getFutureDate(new Date(), -2).toISOString(),
         endDate: getFutureDate(new Date(), 28).toISOString(),
+        dismissible: false,
+        type: AnnouncementType.IMMEDIATE,
     },
     {
         announcementID: 2,
-        circleID: -1,
         message: 'Please verify your email to access all features.',
         startDate: getFutureDate(new Date(), -1).toISOString(),
         endDate: getFutureDate(new Date(), 29).toISOString(),
+        dismissible: true,
+        type: AnnouncementType.ACTION_REQUIRED,
     },
     {
         announcementID: 3,
-        circleID: -1,
         message: 'Some account features remain restricted while the moderation review is active.',
         startDate: getFutureDate(new Date(), -3).toISOString(),
         endDate: getFutureDate(new Date(), 27).toISOString(),
+        dismissible: true,
+        type: AnnouncementType.IMPORTANT,
     },
     {
         announcementID: 4,
-        circleID: -1,
         message: 'Review your profile preferences to keep notifications and privacy settings current.',
         startDate: getFutureDate(new Date(), -4).toISOString(),
         endDate: getFutureDate(new Date(), 26).toISOString(),
+        dismissible: true,
+        type: AnnouncementType.ACTION_REQUIRED,
+        actionRoute: '/portal/profile',
     },
 ];
 

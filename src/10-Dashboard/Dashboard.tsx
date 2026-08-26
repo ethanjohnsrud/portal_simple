@@ -6,7 +6,7 @@ import { CiSearch as SearchIcon } from 'react-icons/ci';
 import { SAMPLE_PROFILE_RESPONSE, EVENT_LIST, NEW_PRAYER_REQUESTS, LATEST_COMMENTS, RECOMMENDED_CONTENT, CIRCLE_CARD_ACTIONS } from '../0-Assets/sample-user-response';
 import { STATISTICS_RESPONSE } from '../0-Assets/sample-statistics-response';
 import formatRelativeDate from '../1-Utilities/dateFormat';
-import Alert from '../2-Widgets/Alert/Alert';
+import DashboardBannerAnnouncement from '../2-Widgets/DashboardBannerAnnouncement/DashboardBannerAnnouncement';
 import DatabaseTableUsageCard from '../2-Widgets/DatabaseTableUsageCard/DatabaseTableUsageCard';
 import UserRolesCard from '../2-Widgets/UserRolesCard/UserRolesCard';
 import StatisticsCard from '../2-Widgets/StatisticsCard/StatisticsCard';
@@ -45,6 +45,7 @@ const Dashboard = () => {
     const stats = STATISTICS_RESPONSE;
 
     const announcements = profile.circleAnnouncementList || [];
+    const accountAnnouncements = profile.announcementList || [];
     const partners = profile.partnerList || [];
     const pendingPartners = profile.partnerPendingUserList || [];
     const circleInvites = profile.circleInviteList || [];
@@ -82,30 +83,15 @@ const Dashboard = () => {
             </nav>
 
             <div className='alerts-section'>
-                {!alertsDismissed.get(1) && (
-                    <Alert
-                        variant='error'
-                        message='Your account has been reported. While under review some of the feature may be restricted'
-                    />
-                )}
-                {!alertsDismissed.get(2) && (
-                    <Alert
-                        variant='info'
-                        message='Please verify your email to access all features'
-                        actions={[
-                            {
-                                label: 'Verify',
-                                onClick: () => {},
-                                variant: 'primary'
-                            },
-                            {
-                                label: 'Dismiss',
-                                onClick: () => handleAlertDismiss(2),
-                                variant: 'danger'
-                            }
-                        ]}
-                    />
-                )}
+                {accountAnnouncements
+                    .filter(announcement => !alertsDismissed.get(announcement.announcementID))
+                    .map(announcement => (
+                        <DashboardBannerAnnouncement
+                            key={announcement.announcementID}
+                            announcement={announcement}
+                            onDismiss={() => handleAlertDismiss(announcement.announcementID)}
+                        />
+                    ))}
             </div>
 
             <div className='dashboard-body'>

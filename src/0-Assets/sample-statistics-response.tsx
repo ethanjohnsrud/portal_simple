@@ -1,5 +1,5 @@
 import { getFutureDate } from "../1-Utilities/dateFormat";
-import { AdminStatsResponse } from "./field-sync/api-type-sync/utility-types.mjs";
+import { AdminStatsResponse } from "./field-sync/api-type-sync/utility-types";
 import { ENVIRONMENT_TYPE } from "./field-sync/input-config-sync/inputField";
 import { ModelSourceEnvironmentEnum, RoleEnum } from "./field-sync/input-config-sync/profile-field-config";
 

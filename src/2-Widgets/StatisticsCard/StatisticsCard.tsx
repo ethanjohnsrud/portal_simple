@@ -1,5 +1,5 @@
 import React from 'react';
-import { AdminStatsResponse } from '../../0-Assets/field-sync/api-type-sync/utility-types.mjs';
+import { AdminStatsResponse } from '../../0-Assets/field-sync/api-type-sync/utility-types';
 import { formatDuration, formatShortDateTime } from '../../1-Utilities/dateFormat';
 import './statisticsCard.scss';
 

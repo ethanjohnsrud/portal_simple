@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import DonutChart from '../DonutChart/DonutChart';
-import type { DatabaseTableUsage } from '../../0-Assets/field-sync/api-type-sync/utility-types.mjs';
+import type { DatabaseTableUsage } from '../../0-Assets/field-sync/api-type-sync/utility-types';
 import './databaseTableUsageCard.scss';
 
 export interface DatabaseTableUsageCardProps {

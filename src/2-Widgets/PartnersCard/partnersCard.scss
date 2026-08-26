@@ -143,6 +143,73 @@
                 height: 12px;
             }
         }
+
+        .partner-menu {
+            position: relative;
+            flex-shrink: 0;
+
+            .menu-trigger {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 28px;
+                height: 28px;
+                padding: 0;
+                margin: 0;
+                background: transparent;
+                border: none;
+                border-radius: $radius-sm;
+                color: $color-text-muted;
+                cursor: pointer;
+                transition: color $transition-fast, background $transition-fast;
+
+                svg {
+                    width: 16px;
+                    height: 16px;
+                }
+
+                &:hover {
+                    color: $color-text;
+                    background: $bg-surface-hover;
+                }
+            }
+
+            .menu-dropdown {
+                position: absolute;
+                top: calc(100% + 4px);
+                right: 0;
+                min-width: 170px;
+                background: $bg-surface;
+                border: 1px solid $color-border;
+                border-radius: $radius-md;
+                box-shadow: $shadow-md;
+                z-index: $z-dropdown;
+                padding: 4px;
+                overflow: hidden;
+
+                .menu-item {
+                    display: block;
+                    width: 100%;
+                    text-align: left;
+                    padding: 8px 12px;
+                    margin: 0;
+                    background: transparent;
+                    border: none;
+                    border-radius: $radius-sm;
+                    font-family: $font-family-base;
+                    font-size: 0.8125rem;
+                    font-weight: 500;
+                    color: $color-text;
+                    cursor: pointer;
+                    white-space: nowrap;
+                    transition: background $transition-fast;
+
+                    &:hover {
+                        background: $bg-surface-hover;
+                    }
+                }
+            }
+        }
     }
 
     @media screen and (max-width: $screen-tablet-width) {

@@ -43,6 +43,15 @@ export type LogDailyTrend = {
     burstEvents:number
 }
 
+export enum AnnouncementType {
+    IMMEDIATE = 'IMMEDIATE',
+    IMPORTANT = 'IMPORTANT',
+    ACTION_REQUIRED = 'ACTION_REQUIRED',
+    ACTION_RECOMMENDED = 'ACTION_RECOMMENDED',
+    INFORMATION = 'INFORMATION',
+    OPTIONAL = 'OPTIONAL',
+}
+
 export interface DatabasePartnershipStats {
     totalUsers:number,                  // Total users in the selected model source environment.
     usersInPartnerships:number,         // Distinct users currently in active PARTNER relationships.

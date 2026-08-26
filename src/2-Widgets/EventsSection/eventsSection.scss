@@ -152,11 +152,12 @@
         font-weight: 600;
         font-size: 0.875rem;
         cursor: pointer;
-    }
+        transition: background $transition-normal, color $transition-normal;
 
-    .event-card-primary .event-sign-up {
-        background: $color-primary;
-        color: $color-white;
+        &:hover {
+            background: $color-primary;
+            color: $color-white;
+        }
     }
 
     @media screen and (max-width: $screen-mobile-width) {
