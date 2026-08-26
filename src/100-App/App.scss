@@ -1,5 +1,7 @@
 @import '../index.scss';
 
+$mobile-bar-height: 3.5rem;
+
 #app {
     width: 100vw;
     height: 100vh;
@@ -23,7 +25,11 @@
         margin: 0;
         padding: 0.5rem 0;
         height: calc(100vh - 1.0rem);
-        @include HIDE-ON-LAPTOP;
+
+        /* Mobile Top Menu Bar */
+        #mobile-menu-bar, #profile-menu, #absolute-wrapper {
+            display: none;
+        }
 
         #app-menu {
             display: flex;
@@ -340,6 +346,117 @@
                     visibility: visible;
                 }
             }
+        }
+
+        /* Mobile Top Menu Bar (placed after base rules so overrides win) */
+        @media screen and (max-width: $screen-laptop-width) {
+            position: relative;
+            width: 100%;
+            min-height: $mobile-bar-height;
+            height: auto;
+            padding: 0;
+
+            #logo-box, #app-menu, #profile-box {
+                display: none;
+            }
+
+            #mobile-menu-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                height: $mobile-bar-height;
+                margin: 0;
+                padding: 0.25rem 0.75rem;
+                border-radius: $radius-none;
+                background-color: $color-text;
+                cursor: pointer;
+
+                .mobile-logo {
+                    height: 2.0rem;
+                    width: auto;
+                }
+            }
+
+            #menu-close-button {
+                position: static;
+                left: auto;
+                bottom: auto;
+                display: inline-flex;
+                height: auto;
+                width: auto;
+                margin: 0;
+                padding: 0;
+                border: none;
+                border-radius: $radius-none;
+                background-color: transparent;
+                cursor: pointer;
+
+                .profile-image {
+                    height: 2.25rem;
+                    width: 2.25rem;
+                    margin: 0;
+                }
+
+                .mobile-menu-icon {
+                    color: $color-white;
+                    font-size: 1.5rem;
+                    height: 1.5rem;
+                    width: 1.5rem;
+                }
+
+                &:hover {
+                    background-color: transparent;
+
+                    p {
+                        color: $color-white;
+                    }
+                }
+            }
+
+            #profile-menu {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                bottom: auto;
+                left: 0;
+                width: 100%;
+                padding-bottom: 0.25rem;
+                background-color: $color-text;
+                box-shadow: $shadow-lg;
+
+                .page {
+                    border-bottom: 1px solid $overlay-light;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    .page-label {
+                        margin-left: 0.5rem;
+                    }
+                }
+            }
+
+            #absolute-wrapper {
+                display: block;
+                position: fixed;
+                top: $mobile-bar-height;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: transparent;
+            }
+        }
+    }
+
+    /* Mobile: stack content below the top menu bar */
+    @media screen and (max-width: $screen-laptop-width) {
+        flex-direction: column;
+
+        #app-content {
+            height: calc($page-height - $mobile-bar-height);
         }
     }
 
