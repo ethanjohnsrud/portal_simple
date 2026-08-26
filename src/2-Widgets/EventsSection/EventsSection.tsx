@@ -2,6 +2,7 @@ import React from 'react';
 import { FiShare2 as ShareIcon } from 'react-icons/fi';
 import { CircleEventListItem } from '../../0-Assets/field-sync/api-type-sync/circle-types';
 import formatRelativeDate from '../../1-Utilities/dateFormat';
+import { truncateDescription } from '../../1-Utilities/utilities';
 import { ImageWidget, ImageDefaultEnum } from '../ImageWidgets';
 import './eventsSection.scss';
 
@@ -9,16 +10,6 @@ interface EventsSectionProps {
     events:CircleEventListItem[];
     avatarSrc?:string;
 }
-
-const truncateDescription = (description:string):string => {
-    const maxLength = 90;
-    if (description.length <= maxLength) return description;
-
-    const truncated = description.slice(0, maxLength);
-    const lastSpace = truncated.lastIndexOf(' ');
-
-    return truncated.slice(0, lastSpace > 0 ? lastSpace : maxLength);
-};
 
 const EventsSection = ({ events, avatarSrc }:EventsSectionProps) => {
     return (
@@ -41,9 +32,14 @@ const EventsSection = ({ events, avatarSrc }:EventsSectionProps) => {
                             <span className='event-date'>
                                 {formatRelativeDate(event.startDate, event.endDate, { shortForm:true, includeHours:false, alwaysIncludeMonth:true })}
                             </span>
-                            <p className='event-description'>
-                                {truncateDescription(event.description)} <button className='see-more'>see more</button>
-                            </p>
+                            {(() => {
+                                const {truncated, wasTruncated} = truncateDescription(event.description);
+                                return (
+                                    <p className='event-description'>
+                                        {truncated} {wasTruncated && <button className='see-more'>see more</button>}
+                                    </p>
+                                );
+                            })()}
                         </div>
                         <div className='event-footer'>
                             <button className='event-sign-up'>Sign Up</button>

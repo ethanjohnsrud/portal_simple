@@ -1,38 +1,34 @@
-import type { ReactNode } from 'react';
-import { CircleAnnouncementListItem, CircleEventListItem, CircleListItem } from '../../0-Assets/field-sync/api-type-sync/circle-types';
-import { ContentListItem } from '../../0-Assets/field-sync/api-type-sync/content-types';
-import { PrayerRequestCommentListItem, PrayerRequestListItem } from '../../0-Assets/field-sync/api-type-sync/prayer-request-types';
-import { NewPartnerListItem, PartnerListItem, ProfileListItem } from '../../0-Assets/field-sync/api-type-sync/profile-types';
-import { LabelListItem } from '../../0-Assets/field-sync/input-config-sync/search-config';
-import formatRelativeDate, { calculateAge } from '../../1-Utilities/dateFormat';
+import { calculateAge } from '../../1-Utilities/dateFormat';
 import { makeAbbreviatedText, makeDisplayText } from '../../0-Assets/field-sync/input-config-sync/inputField';
 import { ImageDefaultEnum, ImageWidget } from '../ImageWidgets';
+import { CardDisplay } from '../../1-Utilities/utilities';
+import {
+    SearchItemCardProps,
+    SearchItemButtonRowProps,
+    SearchItemImageProps,
+    SearchItemTagListProps,
+    LabelItemProps,
+    ProfileItemProps,
+    PartnerItemProps,
+    CircleItemProps,
+    CircleAnnouncementItemProps,
+    CircleEventItemProps,
+    PrayerRequestItemProps,
+    PrayerRequestCommentItemProps,
+    ContentArchiveItemProps
+} from './SearchListItemCards-types';
+import {
+    getPrayerTagClassName,
+    getContentTagClassName,
+    isNewPartnerListItem,
+    getPartnerDetailDate,
+    getAnnouncementDateText,
+    getEventDateText
+} from './SearchListItemCards-utilities';
 
 /**********************************
  * LIST ITEM CARDS for SearchList *
  * ********************************/
-
-type SearchItemVariant = 'list' | 'card';
-
-interface SearchItemActionProps<T> {
-    onClick?:(id:number, item:T) => void;
-    primaryButtonText?:string;
-    onPrimaryButtonClick?:(id:number, item:T) => void;
-    alternativeButtonText?:string;
-    onAlternativeButtonClick?:(id:number, item:T) => void;
-}
-
-interface SearchItemBaseProps<T> extends SearchItemActionProps<T> {
-    variant?:SearchItemVariant;
-    className?:string;
-}
-
-interface SearchItemCardProps {
-    variant:SearchItemVariant;
-    className?:string;
-    onClick?:() => void;
-    children:ReactNode;
-}
 
 const SearchItemCard = (props:SearchItemCardProps) => (
     <div
@@ -42,15 +38,6 @@ const SearchItemCard = (props:SearchItemCardProps) => (
         {props.children}
     </div>
 );
-
-interface SearchItemButtonRowProps<T> {
-    id:number;
-    item:T;
-    primaryButtonText?:string;
-    onPrimaryButtonClick?:(id:number, item:T) => void;
-    alternativeButtonText?:string;
-    onAlternativeButtonClick?:(id:number, item:T) => void;
-}
 
 const SearchItemButtonRow = <T,>(props:SearchItemButtonRowProps<T>) => {
     if (!props.primaryButtonText && !props.alternativeButtonText) return null;
@@ -85,20 +72,9 @@ const SearchItemButtonRow = <T,>(props:SearchItemButtonRowProps<T>) => {
     );
 };
 
-interface SearchItemImageProps {
-    src?:string;
-    defaultImage:ImageDefaultEnum;
-    className?:string;
-}
-
 const SearchItemImage = (props:SearchItemImageProps) => (
     <ImageWidget src={props.src} defaultImage={props.defaultImage} className={props.className || ''} />
 );
-
-interface SearchItemTagListProps {
-    tags:string[];
-    getTagClassName:(tag:string, index:number) => string;
-}
 
 const SearchItemTagList = (props:SearchItemTagListProps) => {
     if (!props.tags || props.tags.length === 0) return null;
@@ -114,35 +90,6 @@ const SearchItemTagList = (props:SearchItemTagListProps) => {
     );
 };
 
-const getPrayerTagClassName = (tag:string):string =>
-    `search-item-tag search-item-tag--${tag.toLowerCase()}`;
-
-const getContentTagClassName = (_tag:string, index:number):string =>
-    `search-item-tag search-item-tag--${['pink', 'blue', 'yellow'][index % 3]}`;
-
-const isNewPartnerListItem = (partner:PartnerListItem):partner is NewPartnerListItem =>
-    'gender' in partner || 'dateOfBirth' in partner || 'postalCode' in partner || 'walkLevel' in partner;
-
-const getPartnerDetailDate = (partner:PartnerListItem):string =>
-    partner.partnershipDT
-        ? formatRelativeDate(partner.partnershipDT, undefined, { shortForm:false, includeHours:false })
-        : partner.contractDT
-            ? formatRelativeDate(partner.contractDT, undefined, { shortForm:false, includeHours:false })
-            : '';
-
-const getAnnouncementDateText = (announcement:CircleAnnouncementListItem):string =>
-    announcement.startDate ? formatRelativeDate(new Date(announcement.startDate)) : '';
-
-const getEventDateText = (event:CircleEventListItem):string =>
-    formatRelativeDate(new Date(event.startDate), new Date(event.endDate), { markPassed:true });
-
-interface LabelItemProps {
-    label:LabelListItem;
-    onClick?:(id:number, item:LabelListItem) => void;
-    variant?:SearchItemVariant;
-    className?:string;
-}
-
 export const LabelItem = (props:LabelItemProps) => (
     <SearchItemCard
         variant={props.variant || 'list'}
@@ -152,10 +99,6 @@ export const LabelItem = (props:LabelItemProps) => (
         <label className='search-item-label'>{props.label}</label>
     </SearchItemCard>
 );
-
-interface ProfileItemProps extends SearchItemBaseProps<ProfileListItem> {
-    user:ProfileListItem;
-}
 
 export const ProfileItem = (props:ProfileItemProps) => (
     <SearchItemCard
@@ -181,10 +124,6 @@ export const ProfileItem = (props:ProfileItemProps) => (
         />
     </SearchItemCard>
 );
-
-interface PartnerItemProps extends SearchItemBaseProps<PartnerListItem> {
-    partner:PartnerListItem;
-}
 
 export const PartnerItem = (props:PartnerItemProps) => (
     <SearchItemCard
@@ -225,10 +164,6 @@ export const PartnerItem = (props:PartnerItemProps) => (
     </SearchItemCard>
 );
 
-interface CircleItemProps extends SearchItemBaseProps<CircleListItem> {
-    circle:CircleListItem;
-}
-
 export const CircleItem = (props:CircleItemProps) => (
     <SearchItemCard
         variant={props.variant || 'list'}
@@ -243,7 +178,7 @@ export const CircleItem = (props:CircleItemProps) => (
             </div>
             <span className='search-item-id'>#{props.circle.circleID}</span>
         </div>
-        {props.variant === 'card' && props.circle.description && <p className='search-item-description'>{props.circle.description}</p>}
+        {props.variant === 'card' && (props.display ?? CardDisplay.PREVIEW) === CardDisplay.DETAILED && props.circle.description && <p className='search-item-description'>{props.circle.description}</p>}
         <SearchItemButtonRow
             id={props.circle.circleID}
             item={props.circle}
@@ -254,10 +189,6 @@ export const CircleItem = (props:CircleItemProps) => (
         />
     </SearchItemCard>
 );
-
-interface CircleAnnouncementItemProps extends SearchItemBaseProps<CircleAnnouncementListItem> {
-    circleAnnouncement:CircleAnnouncementListItem;
-}
 
 export const CircleAnnouncementItem = (props:CircleAnnouncementItemProps) => (
     <SearchItemCard
@@ -280,10 +211,6 @@ export const CircleAnnouncementItem = (props:CircleAnnouncementItemProps) => (
         />
     </SearchItemCard>
 );
-
-interface CircleEventItemProps extends SearchItemBaseProps<CircleEventListItem> {
-    circleEvent:CircleEventListItem;
-}
 
 export const CircleEventItem = (props:CircleEventItemProps) => (
     <SearchItemCard
@@ -310,10 +237,6 @@ export const CircleEventItem = (props:CircleEventItemProps) => (
         />
     </SearchItemCard>
 );
-
-interface PrayerRequestItemProps extends SearchItemBaseProps<PrayerRequestListItem> {
-    prayerRequest:PrayerRequestListItem;
-}
 
 export const PrayerRequestItem = (props:PrayerRequestItemProps) => (
     <SearchItemCard
@@ -346,10 +269,6 @@ export const PrayerRequestItem = (props:PrayerRequestItemProps) => (
     </SearchItemCard>
 );
 
-interface PrayerRequestCommentItemProps extends SearchItemBaseProps<PrayerRequestCommentListItem> {
-    prayerRequestComment:PrayerRequestCommentListItem;
-}
-
 export const PrayerRequestCommentItem = (props:PrayerRequestCommentItemProps) => (
     <SearchItemCard
         variant={props.variant || 'list'}
@@ -364,7 +283,7 @@ export const PrayerRequestCommentItem = (props:PrayerRequestCommentItemProps) =>
                 {props.prayerRequestComment.likeCount > 0 && <span className='search-item-count'>{props.prayerRequestComment.likeCount}</span>}
             </div>
         )}
-        {props.variant === 'card' && props.prayerRequestComment.prayerRequest && (
+        {props.variant === 'card' && (props.display ?? CardDisplay.PREVIEW) === CardDisplay.DETAILED && props.prayerRequestComment.prayerRequest && (
             <span className='search-item-related'>{props.prayerRequestComment.prayerRequest.topic}</span>
         )}
         <p className='search-item-comment'>{props.prayerRequestComment.message}</p>
@@ -379,10 +298,6 @@ export const PrayerRequestCommentItem = (props:PrayerRequestCommentItemProps) =>
     </SearchItemCard>
 );
 
-interface ContentArchiveItemProps extends SearchItemBaseProps<ContentListItem> {
-    content:ContentListItem;
-}
-
 export const ContentArchiveItem = (props:ContentArchiveItemProps) => (
     <SearchItemCard
         variant={props.variant || 'list'}
@@ -394,13 +309,13 @@ export const ContentArchiveItem = (props:ContentArchiveItemProps) => (
         <div className='search-item-body'>
             <span className='search-item-badge search-item-badge--red'>{makeDisplayText(String(props.content.type))}</span>
             <span className='search-item-badge search-item-badge--blue'>{makeDisplayText(String(props.content.source))}</span>
-            {props.variant === 'card' && props.content.title && <span className='search-item-title'>{props.content.title}</span>}
+            {props.variant === 'card' && (props.display ?? CardDisplay.PREVIEW) === CardDisplay.DETAILED && props.content.title && <span className='search-item-title'>{props.content.title}</span>}
             {props.content.keywordList && props.content.keywordList.length > 0 && (
                 <SearchItemTagList tags={[...props.content.keywordList]} getTagClassName={getContentTagClassName} />
             )}
         </div>
-        {props.variant === 'card' && props.content.description && <p className='search-item-description'>{props.content.description}</p>}
-        {props.variant === 'card' && props.content.likeCount > 0 && <span className='search-item-count'>{props.content.likeCount}</span>}
+        {props.variant === 'card' && (props.display ?? CardDisplay.PREVIEW) === CardDisplay.DETAILED && props.content.description && <p className='search-item-description'>{props.content.description}</p>}
+        {props.variant === 'card' && (props.display ?? CardDisplay.PREVIEW) === CardDisplay.DETAILED && props.content.likeCount > 0 && <span className='search-item-count'>{props.content.likeCount}</span>}
         <SearchItemButtonRow
             id={props.content.contentID}
             item={props.content}
