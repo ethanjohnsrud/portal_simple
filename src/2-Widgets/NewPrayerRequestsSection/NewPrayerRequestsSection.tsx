@@ -4,7 +4,7 @@ import { FaPrayingHands as PrayingHandsIcon } from 'react-icons/fa';
 import { PrayerRequestListItem } from '../../0-Assets/field-sync/api-type-sync/prayer-request-types';
 import { PrayerRequestTagEnum } from '../../0-Assets/field-sync/input-config-sync/prayer-request-field-config';
 import { makeDisplayText } from '../../0-Assets/field-sync/input-config-sync/inputField';
-import { formatAbsoluteCardDate } from '../../1-Utilities/dateFormat';
+import formatRelativeDate from '../../1-Utilities/dateFormat';
 import './newPrayerRequestsSection.scss';
 
 interface NewPrayerRequestsSectionProps {
@@ -40,7 +40,7 @@ const NewPrayerRequestsSection = ({ prayerRequests }:NewPrayerRequestsSectionPro
                             />
                             <div className='user-info'>
                                 <span className='user-name'>{prayerRequest.requestorProfile.displayName}</span>
-                                <span className='prayer-request-date'>{formatAbsoluteCardDate(prayerRequest.createdDT)}</span>
+                                <span className='prayer-request-date'>{formatRelativeDate(prayerRequest.createdDT, undefined, { shortForm:false, includeHours:false, alwaysIncludeMonth:true })}</span>
                             </div>
                             <span className='prayer-count-header'>
                                 <PrayerIcon className='icon' />

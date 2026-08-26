@@ -22,7 +22,7 @@ export const formatNumberOrdinal = (n:number):string =>
     : n + 'th';
 
 //Relative Date Rules
-const formatRelativeDate = (startDate:Date|string, endDate?:Date|string, options?:{shortForm?:boolean, includeHours?:boolean, alwaysIncludeMonth?:boolean, markPassed?:boolean}):string => {
+const formatRelativeDate = (startDate?:Date|string, endDate?:Date|string, options?:{shortForm?:boolean, includeHours?:boolean, alwaysIncludeMonth?:boolean, markPassed?:boolean}):string => {
     options = {shortForm:true, includeHours:true, alwaysIncludeMonth:false, markPassed:false, ...options}; //Apply defaults & inputted overrides
     const today = new Date();
     today.setHours(0, 0, 0, 0);

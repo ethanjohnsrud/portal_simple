@@ -1,6 +1,6 @@
 import React from 'react';
 import { PrayerRequestCommentListItem } from '../../0-Assets/field-sync/api-type-sync/prayer-request-types';
-import { formatCommentTimestamp } from '../../1-Utilities/dateFormat';
+import formatRelativeDate from '../../1-Utilities/dateFormat';
 import './latestCommentsSection.scss';
 
 interface LatestCommentsSectionProps {
@@ -30,7 +30,7 @@ const LatestCommentsSection = ({ comments }:LatestCommentsSectionProps) => {
                                     <a href='#' className='prayer-request-title'>
                                         {comment.prayerRequest?.topic}
                                     </a>
-                                    <span className='comment-date'>{formatCommentTimestamp(comment.createdDT)}</span>
+                                    <span className='comment-date'>{formatRelativeDate(comment.createdDT, undefined, { shortForm:false, includeHours:true })}</span>
                                 </div>
                                 <div className='thread-bottom'>
                                     <img

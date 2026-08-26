@@ -5,7 +5,7 @@ import { FiUsers as UsersIcon, FiFilter as FilterIcon, FiChevronDown as ChevronD
 import { CiSearch as SearchIcon } from 'react-icons/ci';
 import { SAMPLE_PROFILE_RESPONSE, EVENT_LIST, NEW_PRAYER_REQUESTS, LATEST_COMMENTS, RECOMMENDED_CONTENT, CIRCLE_CARD_ACTIONS } from '../0-Assets/sample-user-response';
 import { STATISTICS_RESPONSE } from '../0-Assets/sample-statistics-response';
-import { formatLongDate } from '../1-Utilities/dateFormat';
+import formatRelativeDate from '../1-Utilities/dateFormat';
 import Alert from '../2-Widgets/Alert/Alert';
 import StatCard from '../2-Widgets/StatCard/StatCard';
 import UserRolesCard from '../2-Widgets/UserRolesCard/UserRolesCard';
@@ -122,7 +122,7 @@ const Dashboard = () => {
                                                     <span className='user-name'>Ethan John</span>
                                                 </div>
                                             </div>
-                                            <span className='announcement-date'>{announcement.startDate ? formatLongDate(announcement.startDate) : ''}</span>
+                                            <span className='announcement-date'>{formatRelativeDate(announcement.startDate, undefined, { shortForm:false, includeHours:false, alwaysIncludeMonth:true })}</span>
                                         </div>
                                         <div className='announcement-body'>
                                             <p className='announcement-message'>{announcement.message}</p>

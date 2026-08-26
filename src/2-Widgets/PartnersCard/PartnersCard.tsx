@@ -1,7 +1,7 @@
 import React from 'react';
 import { FiFileText as FileTextIcon, FiUser as UserIcon } from 'react-icons/fi';
 import type { PartnerListItem } from '../../0-Assets/field-sync/api-type-sync/profile-types';
-import { formatShortDateTime } from '../../1-Utilities/dateFormat';
+import formatRelativeDate from '../../1-Utilities/dateFormat';
 import './partnersCard.scss';
 
 interface PartnersCardProps {
@@ -24,7 +24,7 @@ const PartnersCard = ({ partners, pendingPartners }:PartnersCardProps) => (
                     <img className='partner-avatar' src={partner.image} alt='Partner avatar' />
                     <div className='partner-info'>
                         <span className='partner-name'>{formatPartnerName(partner)}</span>
-                        <span className='partner-date'>{formatShortDateTime(partner.contractDT)}</span>
+                        <span className='partner-date'>{formatRelativeDate(partner.contractDT, undefined, { shortForm:true, includeHours:true, alwaysIncludeMonth:true })}</span>
                     </div>
                     <div className='partner-actions'>
                         <span className='pending-badge'>Pending Partners</span>
@@ -40,7 +40,7 @@ const PartnersCard = ({ partners, pendingPartners }:PartnersCardProps) => (
                     <img className='partner-avatar' src={partner.image} alt='Partner avatar' />
                     <div className='partner-info'>
                         <span className='partner-name'>{formatPartnerName(partner)}</span>
-                        <span className='partner-date'>{formatShortDateTime(partner.partnershipDT)}</span>
+                        <span className='partner-date'>{formatRelativeDate(partner.partnershipDT, undefined, { shortForm:true, includeHours:true, alwaysIncludeMonth:true })}</span>
                     </div>
                     <button className='partners-btn'><UserIcon /> Partners</button>
                 </div>

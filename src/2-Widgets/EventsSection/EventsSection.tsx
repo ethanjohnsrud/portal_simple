@@ -1,6 +1,7 @@
 import React from 'react';
 import { FiShare2 as ShareIcon } from 'react-icons/fi';
 import { CircleEventListItem } from '../../0-Assets/field-sync/api-type-sync/circle-types';
+import formatRelativeDate from '../../1-Utilities/dateFormat';
 import { ImageWidget, ImageDefaultEnum } from '../ImageWidgets';
 import './eventsSection.scss';
 
@@ -8,28 +9,6 @@ interface EventsSectionProps {
     events:CircleEventListItem[];
     avatarSrc?:string;
 }
-
-const DAY_SHORT = ['Sun', 'Mon', 'Tues', 'Wed', 'Thurs', 'Fri', 'Sat'];
-const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-const formatEventDate = (startDate:Date, endDate:Date):string => {
-    const startDay = startDate.getDate();
-    const endDay = endDate.getDate();
-    const year = startDate.getFullYear();
-    const startText = `${DAY_SHORT[startDate.getDay()]}, ${MONTH_SHORT[startDate.getMonth()]} ${String(startDay).padStart(2, '0')}`;
-
-    if (endDate && endDate.getTime() !== startDate.getTime()) {
-        if (endDate.getFullYear() !== year) {
-            return `${startText}, ${year} - ${MONTH_SHORT[endDate.getMonth()]} ${String(endDay).padStart(2, '0')}, ${endDate.getFullYear()}`;
-        }
-        if (endDate.getMonth() !== startDate.getMonth()) {
-            return `${startText} - ${MONTH_SHORT[endDate.getMonth()]} ${String(endDay).padStart(2, '0')}, ${year}`;
-        }
-        return `${startText} - ${String(endDay).padStart(2, '0')}, ${year}`;
-    }
-
-    return `${startText}, ${year}`;
-};
 
 const truncateDescription = (description:string):string => {
     const maxLength = 90;
@@ -60,7 +39,7 @@ const EventsSection = ({ events, avatarSrc }:EventsSectionProps) => {
                         </div>
                         <div className='event-body'>
                             <span className='event-date'>
-                                {formatEventDate(new Date(event.startDate), new Date(event.endDate))}
+                                {formatRelativeDate(event.startDate, event.endDate, { shortForm:true, includeHours:false, alwaysIncludeMonth:true })}
                             </span>
                             <p className='event-description'>
                                 {truncateDescription(event.description)} <button className='see-more'>see more</button>
