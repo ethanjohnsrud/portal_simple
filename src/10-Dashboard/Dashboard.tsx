@@ -7,7 +7,7 @@ import { SAMPLE_PROFILE_RESPONSE, EVENT_LIST, NEW_PRAYER_REQUESTS, LATEST_COMMEN
 import { STATISTICS_RESPONSE } from '../0-Assets/sample-statistics-response';
 import formatRelativeDate from '../1-Utilities/dateFormat';
 import Alert from '../2-Widgets/Alert/Alert';
-import StatCard from '../2-Widgets/StatCard/StatCard';
+import DatabaseTableUsageCard from '../2-Widgets/DatabaseTableUsageCard/DatabaseTableUsageCard';
 import UserRolesCard from '../2-Widgets/UserRolesCard/UserRolesCard';
 import StatisticsCard from '../2-Widgets/StatisticsCard/StatisticsCard';
 import CirclesCard from '../2-Widgets/CirclesCard/CirclesCard';
@@ -136,58 +136,27 @@ const Dashboard = () => {
 
                     <CollapsibleSection title='Statistics'>
                         <div className='statistics-section'>
-                            <StatCard
+                            <DatabaseTableUsageCard
                                 title='Total User'
-                                filterOptions={['User']}
-                                totalValue={stats.userStats.totalRows}
-                                maxBarValue={165}
-                                bars={[
-                                    { label: '24Hr', value: stats.userStats.created24Hours, color: '#93C5FD' },
-                                    { label: '7D', value: stats.userStats.created7Days, color: '#3B82F6' },
-                                    { label: '30D', value: stats.userStats.created30Days, color: '#F97316' },
-                                ]}
-                                donutSegments={[
-                                    { label: '24Hr', percentage: 16, color: '#3B82F6' },
-                                    { label: '30D', percentage: 20, color: '#FBBF24' },
-                                    { label: '7D', percentage: 10, color: '#F97316' },
-                                    { label: '>30d+', percentage: 54, color: '#1E40AF' },
-                                ]}
+                                tables={new Map([
+                                    ['User', stats.databaseUsageMap.user],
+                                ])}
                             />
 
-                            <StatCard
+                            <DatabaseTableUsageCard
                                 title='Total Prayer Request'
-                                filterOptions={['Prayer Request']}
-                                totalValue={stats.databaseUsageMap.prayerRequest.totalRows}
-                                maxBarValue={165}
-                                bars={[
-                                    { label: '24Hr', value: stats.databaseUsageMap.prayerRequest.created24Hours, color: '#93C5FD' },
-                                    { label: '7D', value: stats.databaseUsageMap.prayerRequest.created7Days, color: '#3B82F6' },
-                                    { label: '30D', value: stats.databaseUsageMap.prayerRequest.created30Days, color: '#F97316' },
-                                ]}
-                                donutSegments={[
-                                    { label: '24Hr', percentage: 16, color: '#3B82F6' },
-                                    { label: '30D', percentage: 20, color: '#FBBF24' },
-                                    { label: '7D', percentage: 10, color: '#F97316' },
-                                    { label: '>30d+', percentage: 54, color: '#1E40AF' },
-                                ]}
+                                tables={new Map([
+                                    ['Prayer Request', stats.databaseUsageMap.prayerRequest],
+                                    ['Prayer Count', stats.databaseUsageMap.prayerCount],
+                                ])}
                             />
 
-                            <StatCard
-                                title='Total Prayer Counts'
-                                filterOptions={['Prayer Count']}
-                                totalValue={stats.databaseUsageMap.prayerCount.totalRows}
-                                maxBarValue={165}
-                                bars={[
-                                    { label: '24Hr', value: stats.databaseUsageMap.prayerCount.created24Hours, color: '#93C5FD' },
-                                    { label: '7D', value: stats.databaseUsageMap.prayerCount.created7Days, color: '#3B82F6' },
-                                    { label: '30D', value: stats.databaseUsageMap.prayerCount.created30Days, color: '#F97316' },
-                                ]}
-                                donutSegments={[
-                                    { label: '24Hr', percentage: 16, color: '#3B82F6' },
-                                    { label: '30D', percentage: 20, color: '#FBBF24' },
-                                    { label: '7D', percentage: 10, color: '#F97316' },
-                                    { label: '>30d+', percentage: 54, color: '#1E40AF' },
-                                ]}
+                            <DatabaseTableUsageCard
+                                title='Total Prayer Count'
+                                tables={new Map([
+                                    ['Circle', stats.databaseUsageMap.circle],
+                                    ['Content', stats.databaseUsageMap.content],
+                                ])}
                             />
                         </div>
                     </CollapsibleSection>

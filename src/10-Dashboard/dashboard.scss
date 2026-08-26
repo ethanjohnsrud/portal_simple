@@ -235,7 +235,7 @@
             display: none;
         }
 
-        .stat-card {
+        .database-table-usage-card {
             width: 100%;
             max-width: 400px;
         }
@@ -450,13 +450,13 @@
         }
 
         .announcement-card,
-        .statistics-section .stat-card {
+        .statistics-section .database-table-usage-card {
             width: 100%;
             max-width: none;
         }
 
-        .stat-card {
-            .stat-content {
+        .database-table-usage-card {
+            .usage-card-body {
                 flex-wrap: wrap;
             }
         }
