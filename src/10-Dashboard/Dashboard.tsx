@@ -9,6 +9,7 @@ import formatRelativeDate from '../1-Utilities/dateFormat';
 import Alert from '../2-Widgets/Alert/Alert';
 import StatCard from '../2-Widgets/StatCard/StatCard';
 import UserRolesCard from '../2-Widgets/UserRolesCard/UserRolesCard';
+import StatisticsCard from '../2-Widgets/StatisticsCard/StatisticsCard';
 import CirclesCard from '../2-Widgets/CirclesCard/CirclesCard';
 import NewPrayerRequestsSection from '../2-Widgets/NewPrayerRequestsSection/NewPrayerRequestsSection';
 import LatestCommentsSection from '../2-Widgets/LatestCommentsSection/LatestCommentsSection';
@@ -220,6 +221,9 @@ const Dashboard = () => {
                 </div>
 
                 <div className='sidebar'>
+                    <CollapsibleSection title='Statistics Metadata'>
+                        <StatisticsCard stats={stats} />
+                    </CollapsibleSection>
                     <CollapsibleSection title='User Roles'>
                         <UserRolesCard roleMap={roleMap} unassignedUsers={stats.userStats.unassignedUsers ?? 0} />
                     </CollapsibleSection>

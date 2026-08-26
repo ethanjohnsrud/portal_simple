@@ -125,6 +125,25 @@ export const formatLongDate = (date:Date | string):string => {
     return `${d.getDate()} ${MONTH_LONG[d.getMonth()]}, ${d.getFullYear()}`;
 };
 
+export const formatDuration = (milliseconds:number):string => {
+    if (!milliseconds || milliseconds <= 0) return '0:00.000';
+
+    //Less than 1 hour: minutes:seconds.milliseconds
+    if (milliseconds < 3600000) {
+        const totalSeconds = Math.floor(milliseconds / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        const ms = Math.floor(milliseconds % 1000);
+        return `${minutes}:${String(seconds).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+    }
+
+    //1 hour or more: X Days X Hours (zero units omitted, singular/plural aware)
+    const days = Math.floor(milliseconds / 86400000);
+    const hours = Math.floor((milliseconds % 86400000) / 3600000);
+    const unit = (value:number, label:string):string => (value === 0 ? '' : `${value} ${label}${value === 1 ? '' : 's'}`);
+    return [unit(days, 'Day'), unit(hours, 'Hour')].filter(Boolean).join(' ');
+};
+
 export default formatRelativeDate;
 
 
