@@ -79,6 +79,8 @@ export const STATISTICS_RESPONSE:AdminStatsResponse = {
             [RoleEnum.DEMO_USER]: 47,
             [RoleEnum.USER]: 84,
             [RoleEnum.TEST_USER]: 52,
+            [RoleEnum.DEVELOPER]: 6,
+            [RoleEnum.CONTENT_APPROVER]: 9,
             [RoleEnum.ADMIN]: 18,
         },
         unassignedUsers: 56,

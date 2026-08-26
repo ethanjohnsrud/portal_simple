@@ -32,7 +32,7 @@ export interface DatabaseTableUsage {
 export interface DatabaseUserStats extends DatabaseTableUsage {
     emailVerified:number,
     walkLevelMap:Record<number, number>,
-    roleMap:Record<RoleEnum, number>,
+    roleMap:Partial<Record<RoleEnum, number>>,
     unassignedUsers:number,
 }
 

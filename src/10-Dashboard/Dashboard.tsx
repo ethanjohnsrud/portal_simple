@@ -221,7 +221,7 @@ const Dashboard = () => {
 
                 <div className='sidebar'>
                     <CollapsibleSection title='User Roles'>
-                        <UserRolesCard roleMap={roleMap} />
+                        <UserRolesCard roleMap={roleMap} unassignedUsers={stats.userStats.unassignedUsers ?? 0} />
                     </CollapsibleSection>
                     <CollapsibleSection title='Circles'>
                         <CirclesCard circleInvites={circleInvites} circleRequests={circleRequests} actions={CIRCLE_CARD_ACTIONS} />

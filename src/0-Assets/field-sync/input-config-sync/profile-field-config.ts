@@ -34,6 +34,8 @@ export enum RoleEnum {
     DEMO_USER = 'DEMO_USER',                   // Temporary trial user with limited access.
     USER = 'USER',                             // Standard user role with access to mobile app features only.
     TEST_USER = 'TEST_USER',                   // Internal role for QA to stay separate from production users.
+    DEVELOPER = 'DEVELOPER',                   // Technical role with developer tooling access.
+    CONTENT_APPROVER = 'CONTENT_APPROVER',     // Role permitted to review and approve published content.
     ADMIN = 'ADMIN'                            // All access and privileges.
 }
 

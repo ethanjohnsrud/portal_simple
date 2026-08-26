@@ -1,19 +1,40 @@
 import React from 'react';
-import { RoleEnum } from '../../0-Assets/field-sync/input-config-sync/profile-field-config';
+import { GENERAL_USER_ROLES, RoleEnum } from '../../0-Assets/field-sync/input-config-sync/profile-field-config';
+import { makeDisplayText } from '../../0-Assets/field-sync/input-config-sync/inputField';
 import DonutChart, { DonutSegment } from '../DonutChart/DonutChart';
 import './userRolesCard.scss';
 
 interface UserRolesCardProps {
-    roleMap:Record<RoleEnum, number>;
+    roleMap:Partial<Record<RoleEnum, number>>;
+    unassignedUsers:number;
 }
 
-const UserRolesCard = ({ roleMap }:UserRolesCardProps) => {
+const ADVANCED_ROLES:RoleEnum[] = [RoleEnum.ADMIN, RoleEnum.DEVELOPER, RoleEnum.CONTENT_APPROVER];
+const GENERAL_ROLES:RoleEnum[] = GENERAL_USER_ROLES;
+const STATUS_ROLES:RoleEnum[] = [RoleEnum.INACTIVE, RoleEnum.REPORTED];
+const DANGER_ROLES:RoleEnum[] = [RoleEnum.REPORTED];
+
+const SEGMENT_COLOR_MAP:Record<string, string> = {
+    [RoleEnum.USER]: '#3B82F6',
+    UNASSIGNED: '#F59E0B',
+    [RoleEnum.TEST_USER]: '#6B7280',
+    [RoleEnum.DEMO_USER]: '#8B5CF6',
+    ADVANCED: '#10B981',
+    OTHER: '#E5E7EB',
+};
+
+const UserRolesCard = ({ roleMap = {}, unassignedUsers = 0 }:UserRolesCardProps) => {
+    const getRoleCount = (role:RoleEnum):number => Math.max(roleMap?.[role] ?? 0, 0);
+    const sumRoleCounts = (roles:RoleEnum[]):number => roles.reduce((sum, role) => sum + getRoleCount(role), 0);
+
+    const totalCount:number = sumRoleCounts([...GENERAL_ROLES, ...ADVANCED_ROLES, ...STATUS_ROLES]) + Math.max(unassignedUsers, 0);
+    const makePercentage = (count:number):number => (totalCount > 0 ? Math.round((count / totalCount) * 100) : 0);
+
     const donutSegments:DonutSegment[] = [
-        { label: 'User', percentage: 15, color: '#3B82F6' },
-        { label: 'Unassigned', percentage: 10, color: '#F59E0B' },
-        { label: 'Test User', percentage: 30, color: '#6B7280' },
-        { label: 'Advanced', percentage: 5, color: '#10B981' },
-        { label: 'Other', percentage: 40, color: '#E5E7EB' },
+        ...GENERAL_ROLES.map((role):DonutSegment => ({ label:makeDisplayText(role), percentage:makePercentage(getRoleCount(role)), color:SEGMENT_COLOR_MAP[role] })),
+        { label:'Unassigned', percentage:makePercentage(Math.max(unassignedUsers, 0)), color:SEGMENT_COLOR_MAP.UNASSIGNED },
+        { label:'Advanced', percentage:makePercentage(sumRoleCounts(ADVANCED_ROLES)), color:SEGMENT_COLOR_MAP.ADVANCED },
+        { label:'Other', percentage:makePercentage(sumRoleCounts(STATUS_ROLES)), color:SEGMENT_COLOR_MAP.OTHER },
     ];
 
     return (
@@ -33,35 +54,19 @@ const UserRolesCard = ({ roleMap }:UserRolesCardProps) => {
                 </div>
                 <div className='roles-list'>
                     <div className='admins'>
-                        <div className='role-item'>
-                            <span className='role-label'>Admin</span>
-                            <span className='role-count'>{roleMap.ADMIN}</span>
+                        {ADVANCED_ROLES.map((role) => (
+                            <div key={role} className='role-item'>
+                                <span className='role-label'>{makeDisplayText(role)}</span>
+                                <span className='role-count'>{getRoleCount(role)}</span>
+                            </div>
+                        ))}
+                    </div>
+                    {[...GENERAL_ROLES, ...STATUS_ROLES].map((role) => (
+                        <div key={role} className={`role-item${DANGER_ROLES.includes(role) ? ' role-danger' : ''}`}>
+                            <span className='role-label'>{makeDisplayText(role)}</span>
+                            <span className='role-count'>{getRoleCount(role)}</span>
                         </div>
-                        <div className='role-item'>
-                            <span className='role-label'>Developers</span>
-                            <span className='role-count'>{roleMap.ADMIN}</span>
-                        </div>
-                        <div className='role-item'>
-                            <span className='role-label'>Content Approves</span>
-                            <span className='role-count'>{roleMap.ADMIN}</span>
-                        </div>
-                    </div>
-                    <div className='role-item'>
-                        <span className='role-label'>Mock User</span>
-                        <span className='role-count'>{roleMap.DEMO_USER}</span>
-                    </div>
-                    <div className='role-item'>
-                        <span className='role-label'>Inactive User</span>
-                        <span className='role-count'>{roleMap.INACTIVE}</span>
-                    </div>
-                    <div className='role-item'>
-                        <span className='role-label'>Unverified Email</span>
-                        <span className='role-count'>{roleMap.INACTIVE}</span>
-                    </div>
-                    <div className='role-item role-danger'>
-                        <span className='role-label'>Reported</span>
-                        <span className='role-count'>{roleMap.REPORTED}</span>
-                    </div>
+                    ))}
                 </div>
             </div>
         </div>
