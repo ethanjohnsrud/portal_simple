@@ -3,20 +3,22 @@ import './dashboard.scss';
 
 import { FiUsers as UsersIcon, FiFilter as FilterIcon, FiChevronDown as ChevronDownIcon } from 'react-icons/fi';
 import { CiSearch as SearchIcon } from 'react-icons/ci';
-import { SAMPLE_PROFILE_RESPONSE, EVENT_LIST, NEW_PRAYER_REQUESTS, LATEST_COMMENTS, RECOMMENDED_CONTENT, CIRCLE_CARD_ACTIONS } from '../0-Assets/sample-user-response';
+import { SAMPLE_PROFILE_RESPONSE, EVENT_LIST, NEW_PRAYER_REQUESTS, LATEST_COMMENTS, RECOMMENDED_CONTENT, CIRCLE_CARD_ACTIONS, SIMPLE_ACTIONS } from '../0-Assets/sample-user-response';
 import { STATISTICS_RESPONSE } from '../0-Assets/sample-statistics-response';
-import formatRelativeDate from '../1-Utilities/dateFormat';
-import DashboardBannerAnnouncement from '../2-Widgets/DashboardBannerAnnouncement/DashboardBannerAnnouncement';
-import DatabaseTableUsageCard from '../2-Widgets/DatabaseTableUsageCard/DatabaseTableUsageCard';
-import UserRolesCard from '../2-Widgets/UserRolesCard/UserRolesCard';
+import { CardDisplay, SCROLL_DIRECTION } from '../1-Utilities/utilities';
+import DashboardBannerAnnouncement from '../Dashboard/Cards/DashboardAnnouncementCard/DashboardAnnouncementCard';
+import DatabaseTableUsageCard from '../Dashboard/Cards/DatabaseTableUsageCard/DatabaseTableUsageCard';
+import UserRolesCard from '../Dashboard/Cards/UserRolesCard/UserRolesCard';
+import WalkLevelCard from '../Dashboard/Cards/WalkLevelCard/WalkLevelCard';
+import DashboardList from '../Dashboard/DashboardList/DashboardList';
+import { CircleAnnouncementItem } from '../2-Widgets/SearchList/Items/CircleAnnouncementItem/CircleAnnouncementItem';
+import { EventItem } from '../2-Widgets/SearchList/Items/EventItem/EventItem';
+import { PrayerRequestItem } from '../2-Widgets/SearchList/Items/PrayerRequestItem/PrayerRequestItem';
+import { PrayerRequestCommentItem } from '../2-Widgets/SearchList/Items/PrayerRequestCommentItem/PrayerRequestCommentItem';
+import { ContentArchiveItem } from '../2-Widgets/SearchList/Items/ContentArchiveItem/ContentArchiveItem';
+import { PartnerItem } from '../2-Widgets/SearchList/Items/PartnerItem/PartnerItem';
+import { CircleItem } from '../2-Widgets/SearchList/Items/CircleItem/CircleItem';
 import StatisticsCard from '../2-Widgets/StatisticsCard/StatisticsCard';
-import CirclesCard from '../2-Widgets/CirclesCard/CirclesCard';
-import NewPrayerRequestsSection from '../2-Widgets/NewPrayerRequestsSection/NewPrayerRequestsSection';
-import LatestCommentsSection from '../2-Widgets/LatestCommentsSection/LatestCommentsSection';
-import RecommendedMediaSection from '../2-Widgets/RecommendedMediaSection/RecommendedMediaSection';
-import WalkLevelCard from '../2-Widgets/WalkLevelCard/WalkLevelCard';
-import PartnersCard from '../2-Widgets/PartnersCard/PartnersCard';
-import EventsSection from '../2-Widgets/EventsSection/EventsSection';
 
 interface CollapsibleSectionProps {
     title:string;
@@ -59,6 +61,9 @@ const Dashboard = () => {
         setAlertsDismissed(prev => new Map(prev).set(id, true));
     };
 
+    const hasJoinAction = (circleID:number):boolean =>
+        CIRCLE_CARD_ACTIONS.some((action) => action.referenceID === circleID && action.action === SIMPLE_ACTIONS.JOIN);
+
     return (
         <div id='dashboard-page'>
             <nav>
@@ -97,27 +102,20 @@ const Dashboard = () => {
             <div className='dashboard-body'>
                 <div className='main-content'>
                     <CollapsibleSection title='Circle Announcements'>
-                        <div className='section-card'>
-                            <h2 className='section-title'>Circle Announcements</h2>
-                            <div className='announcements-scroll'>
-                                {announcements.map((announcement, index) => (
-                                    <div key={index} className='announcement-card'>
-                                        <div className='announcement-header'>
-                                            <div className='announcement-user'>
-                                                <img className='user-avatar' src={profile.image} alt='User avatar' />
-                                                <div className='user-info'>
-                                                    <span className='user-name'>Ethan John</span>
-                                                </div>
-                                            </div>
-                                            <span className='announcement-date'>{formatRelativeDate(announcement.startDate, undefined, { shortForm:false, includeHours:false, alwaysIncludeMonth:true })}</span>
-                                        </div>
-                                        <div className='announcement-body'>
-                                            <p className='announcement-message'>{announcement.message}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
+                        <DashboardList
+                            title='Circle Announcements'
+                            scrollDirection={SCROLL_DIRECTION.HORIZONTAL}
+                            items={announcements}
+                            renderItem={(announcement) => (
+                                <CircleAnnouncementItem
+                                    circleAnnouncement={announcement}
+                                    variant='card'
+                                    display={CardDisplay.DETAILED}
+                                    avatarSrc={profile.image}
+                                    authorName='Ethan John'
+                                />
+                            )}
+                        />
                     </CollapsibleSection>
 
                     <CollapsibleSection title='Statistics'>
@@ -152,26 +150,85 @@ const Dashboard = () => {
                             <WalkLevelCard walkLevelMap={walkLevelMap} />
                         </CollapsibleSection>
                         <CollapsibleSection className='collapsible-section--partners' title='Partners'>
-                            <PartnersCard partners={partners} pendingPartners={pendingPartners} />
+                            <DashboardList
+                                title='Partners'
+                                scrollDirection={SCROLL_DIRECTION.VERTICAL}
+                                className='dashboard-list--flush dashboard-list--scrollable-tablet'
+                                action={<button className='view-all-btn'>View All Partners</button>}
+                                items={[...pendingPartners.slice(0, 1).map(partner => ({ partner, pending: true })), ...partners.slice(0, 2).map(partner => ({ partner, pending: false }))]}
+                                renderItem={({ partner, pending }) => (
+                                    <PartnerItem
+                                        partner={partner}
+                                        pending={pending}
+                                        display={CardDisplay.DETAILED}
+                                    />
+                                )}
+                            />
                         </CollapsibleSection>
                     </div>
 
                     <CollapsibleSection title='Events'>
-                        <EventsSection events={events} avatarSrc={profile.image} />
+                        <DashboardList
+                            scrollDirection={SCROLL_DIRECTION.HORIZONTAL}
+                            framed={false}
+                            items={events}
+                            renderItem={(event) => (
+                                <EventItem
+                                    event={event}
+                                    avatarSrc={profile.image}
+                                />
+                            )}
+                        />
                     </CollapsibleSection>
                 </div>
 
                 <div className='dashboard-content-secondary'>
                     <div className='secondary-top-row'>
                         <CollapsibleSection className='collapsible-section--prayer-requests' title='New Prayer Requests'>
-                            <NewPrayerRequestsSection prayerRequests={NEW_PRAYER_REQUESTS} />
+                            <DashboardList
+                                title='New Prayer Request'
+                                scrollDirection={SCROLL_DIRECTION.GRID}
+                                action={<button className='my-requests-btn'>My Prayer Requests</button>}
+                                items={NEW_PRAYER_REQUESTS}
+                                renderItem={(prayerRequest) => (
+                                    <PrayerRequestItem
+                                        prayerRequest={prayerRequest}
+                                        variant='card'
+                                        display={CardDisplay.DETAILED}
+                                    />
+                                )}
+                            />
                         </CollapsibleSection>
                         <CollapsibleSection className='collapsible-section--latest-comments' title='Latest Comments'>
-                            <LatestCommentsSection comments={LATEST_COMMENTS} />
+                            <DashboardList
+                                title='Latest Comments'
+                                scrollDirection={SCROLL_DIRECTION.VERTICAL}
+                                className='dashboard-list--scrollable-tablet'
+                                items={LATEST_COMMENTS}
+                                renderItem={(comment) => (
+                                    <PrayerRequestCommentItem
+                                        prayerRequestComment={comment}
+                                        variant='card'
+                                        display={CardDisplay.DETAILED}
+                                    />
+                                )}
+                            />
                         </CollapsibleSection>
                     </div>
                     <CollapsibleSection title='Recommended Media'>
-                        <RecommendedMediaSection contentList={RECOMMENDED_CONTENT} />
+                        <DashboardList
+                            title='Recommended Media'
+                            scrollDirection={SCROLL_DIRECTION.HORIZONTAL}
+                            action={<a href='#' className='view-all-link'>View All Media</a>}
+                            items={RECOMMENDED_CONTENT}
+                            renderItem={(content) => (
+                                <ContentArchiveItem
+                                    content={content}
+                                    variant='card'
+                                    display={CardDisplay.DETAILED}
+                                />
+                            )}
+                        />
                     </CollapsibleSection>
                 </div>
 
@@ -183,7 +240,20 @@ const Dashboard = () => {
                         <UserRolesCard roleMap={roleMap} unassignedUsers={stats.userStats.unassignedUsers ?? 0} />
                     </CollapsibleSection>
                     <CollapsibleSection title='Circles'>
-                        <CirclesCard circleInvites={circleInvites} circleRequests={circleRequests} actions={CIRCLE_CARD_ACTIONS} />
+                        <DashboardList
+                            title='Circles'
+                            scrollDirection={SCROLL_DIRECTION.VERTICAL}
+                            className='dashboard-list--loose'
+                            items={[...circleInvites.slice(0, 1), ...circleRequests.slice(0, 1)]}
+                            renderItem={(circle) => (
+                                <CircleItem
+                                    circle={circle}
+                                    display={CardDisplay.DETAILED}
+                                    primaryButtonText={hasJoinAction(circle.circleID) ? 'Join' : undefined}
+                                />
+                            )}
+                        />
+                        <button className='search-circle-btn'>Search for a New Circle</button>
                     </CollapsibleSection>
                 </div>
             </div>

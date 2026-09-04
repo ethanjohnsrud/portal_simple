@@ -1,0 +1,218 @@
+@import '../../../index.scss';
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: $radius-md;
+    font-size: 0.875rem;
+    line-height: $line-height-normal;
+
+    .alert-icon {
+        font-size: 1.125rem;
+        flex-shrink: 0;
+    }
+
+    .alert-text {
+        font-size: 0.875rem;
+        flex: 1;
+    }
+
+    .alert-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .alert-btn {
+        margin: 0;
+        height: 28px;
+        padding: 0 16px;
+        border-radius: $radius-pill;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all $transition-normal;
+        background: transparent;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+            opacity: 0.8;
+        }
+
+        &.alert-btn-primary {
+            border: 1px solid $color-secondary;
+            color: $color-secondary;
+
+            &:hover {
+                background: $color-secondary;
+                color: $color-white;
+                opacity: 1;
+            }
+        }
+
+        &.alert-btn-secondary {
+            background: transparent;
+            border: 1px solid currentColor;
+            opacity: 0.7;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+
+        &.alert-btn-danger {
+            background: transparent;
+            border: 1px solid $color-primary;
+            color: $color-primary;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+
+    .alert-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        margin: 0;
+        border: 1px solid currentColor;
+        border-radius: $radius-circle;
+        background: transparent;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all $transition-normal;
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        &:hover {
+            background: currentColor;
+            color: $bg-surface;
+            border-color: currentColor;
+        }
+    }
+
+    // Warning variant
+    &.alert-warning {
+        background: $color-warning-light;
+        color: $color-warning-dark;
+        border: 1px solid $color-warning-light;
+
+        .alert-icon {
+            color: $color-warning;
+        }
+
+        .alert-close {
+            color: $color-warning-dark;
+
+            &:hover {
+                background: $color-warning-dark;
+                color: $color-white;
+                border-color: $color-warning-dark;
+            }
+        }
+    }
+
+    // Info variant
+    &.alert-info {
+        color: $color-info-dark;
+        border: 1px solid $color-info-light;
+        background-color: $bg-surface;
+
+        .alert-icon {
+            color: $color-info-dark;
+        }
+
+        .alert-close {
+            color: $color-info-dark;
+
+            &:hover {
+                background: $color-info-dark;
+                color: $color-white;
+                border-color: $color-info-dark;
+            }
+        }
+    }
+
+    // Success variant
+    &.alert-success {
+        background: $color-success-light;
+        color: $color-success-dark;
+        border: 1px solid $color-success-light;
+
+        .alert-icon {
+            color: $color-success-dark;
+        }
+
+        .alert-close {
+            color: $color-success-dark;
+
+            &:hover {
+                background: $color-success-dark;
+                color: $color-white;
+                border-color: $color-success-dark;
+            }
+        }
+    }
+
+    // Error variant
+    &.alert-error {
+        background: $color-primary;
+        color: $color-white;
+        border: 1px solid $color-danger-light;
+
+        .alert-text {
+            color: $color-white;
+        }
+
+        .alert-icon {
+            color: $color-white;
+        }
+
+        .alert-close {
+            color: $color-white;
+            border-color: rgba(255,255,255,0.7);
+
+            &:hover {
+                background: $color-white;
+                color: $color-primary;
+                border-color: $color-white;
+            }
+        }
+
+        .alert-btn-primary {
+            border-color: $color-white;
+            color: $color-white;
+
+            &:hover {
+                background: $color-white;
+                color: $color-primary;
+            }
+        }
+    }
+}
+
+// Responsive adjustments
+@media screen and (max-width: $screen-mobile-width) {
+    .alert {
+        flex-wrap: wrap;
+
+        .alert-actions {
+            width: 100%;
+            margin-top: 8px;
+            justify-content: flex-end;
+        }
+    }
+}

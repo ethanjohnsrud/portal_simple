@@ -1,0 +1,375 @@
+@import '../../../index.scss';
+
+#search-list {
+    overflow-y: scroll;
+    height: 100%;
+    padding: 0.5rem;
+    border-left: 2px solid $color-secondary;
+    border-radius: $radius-none;
+    background: $bg-page;
+}
+
+.search-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    background: $bg-surface;
+    box-shadow: $shadow-sm;
+
+    &:hover,
+    &.selected {
+        border-color: $color-secondary;
+        cursor: pointer;
+    }
+
+    // Bare wrapper for dashboard DETAILED cards: contributes no box of its
+    // own so the wrapped card keeps its exact original frame, while clicks
+    // still bubble to the shared onClick handler. Children lay out as direct
+    // flex/grid items of the surrounding container.
+    &.search-item--bare {
+        display: contents;
+    }
+
+    .search-item-header {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .search-item-avatar,
+    .search-item-thumb {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: $radius-circle;
+        object-fit: cover;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .search-item-thumb {
+        border-radius: $radius-md;
+    }
+
+    .search-item-media {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: $radius-md;
+        margin: 0;
+    }
+
+    .search-item-identity {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .search-item-name {
+        font-family: $font-family-base;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: $color-text;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .search-item-subtitle {
+        font-size: 0.75rem;
+        color: $color-text-muted;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .search-item-title {
+        font-family: $font-family-title;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: $color-primary;
+        margin: 0;
+    }
+
+    .search-item-description,
+    .search-item-message,
+    .search-item-comment {
+        margin: 0;
+        font-size: 0.85rem;
+        color: $color-text;
+        line-height: $line-height-normal;
+        @include line-clamp(3);
+    }
+
+    .search-item-related {
+        font-size: 0.75rem;
+        color: $color-secondary;
+    }
+
+    .search-item-id {
+        margin-left: auto;
+        font-size: 0.7rem;
+        color: $color-text-muted;
+        white-space: nowrap;
+        border: none;
+        padding: 0;
+    }
+
+    .search-item-date,
+    .search-item-meta {
+        font-size: 0.75rem;
+        color: $color-text-muted;
+        white-space: nowrap;
+    }
+
+    .search-item-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.5rem;
+        height: 1.5rem;
+        padding: 0 0.4rem;
+        border-radius: $radius-pill;
+        background: $tag-bg-blue;
+        color: $color-info-dark;
+        font-size: 0.7rem;
+        font-weight: 700;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .search-item-badge {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        padding: 0.2rem 0.6rem;
+        border-radius: $radius-pill;
+        font-size: 0.7rem;
+        font-weight: 500;
+        white-space: nowrap;
+
+        &.search-item-badge--red {
+            background: $tag-bg-pink;
+            color: $color-primary;
+        }
+
+        &.search-item-badge--blue {
+            background: $tag-bg-blue;
+            color: $color-info-dark;
+        }
+    }
+
+    .search-item-tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .search-item-tag {
+        padding: 0.2rem 0.7rem;
+        border-radius: $radius-pill;
+        font-size: 0.65rem;
+        font-weight: 600;
+        white-space: nowrap;
+        background: $tag-bg-muted;
+        color: $color-text;
+
+        &.search-item-tag--self {
+            background: $tag-bg-orange;
+            color: $tag-color-orange;
+        }
+
+        &.search-item-tag--family {
+            background: $tag-bg-sky;
+            color: $tag-color-sky;
+        }
+
+        &.search-item-tag--school {
+            background: $tag-bg-teal;
+            color: $tag-color-teal;
+        }
+
+        &.search-item-tag--healing {
+            background: $tag-bg-pink;
+            color: $tag-color-red;
+        }
+
+        &.search-item-tag--praise {
+            background: $tag-bg-amber;
+            color: $tag-color-amber;
+        }
+
+        &.search-item-tag--global {
+            background: $tag-bg-purple;
+            color: $tag-color-purple;
+        }
+
+        &.search-item-tag--pink {
+            background: $tag-bg-pink;
+            color: $tag-color-pink;
+        }
+
+        &.search-item-tag--blue {
+            background: $tag-bg-blue;
+            color: $tag-color-blue;
+        }
+
+        &.search-item-tag--yellow {
+            background: $tag-bg-yellow;
+            color: $tag-color-amber;
+        }
+    }
+
+    .search-item-body {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .search-item-button-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        width: 100%;
+        margin-top: 0.2rem;
+    }
+
+    .search-item-alternative-button,
+    .search-item-primary-button {
+        font-family: $font-family-base;
+        font-weight: 500;
+        font-size: 0.7rem;
+        padding: 0.3rem 0.8rem;
+        margin: 0;
+        border: 1px solid transparent;
+        border-radius: $radius-pill;
+        background: $bg-surface;
+        color: $color-secondary;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+            background: $color-secondary;
+            color: $color-white;
+        }
+    }
+
+    .search-item-primary-button {
+        border-color: $color-secondary;
+    }
+
+    .search-item-alternative-button {
+        border-color: $color-border;
+        color: $color-text;
+
+        &:hover {
+            border-color: $color-primary;
+            background: $color-primary;
+            color: $color-white;
+        }
+    }
+
+    &.search-item--card {
+        padding: 1rem;
+
+        .search-item-avatar {
+            width: 48px;
+            height: 48px;
+        }
+
+        .search-item-media {
+            height: 180px;
+        }
+
+        .search-item-title {
+            font-size: 1.15rem;
+        }
+
+        .search-item-description,
+        .search-item-message,
+        .search-item-comment {
+            -webkit-line-clamp: 4;
+        }
+    }
+
+    &.search-label-item {
+        padding: 0;
+        margin-bottom: 0.5rem;
+        border: none;
+        border-radius: $radius-none;
+        background: transparent;
+        box-shadow: none;
+
+        &:hover {
+            border-color: transparent;
+        }
+
+        .search-item-label {
+            display: inline-block;
+            width: fit-content;
+            margin: 0;
+            padding: 0.2rem 0.6rem;
+            border-radius: $radius-pill;
+            background: $color-primary;
+            color: $color-white;
+            font-family: $font-family-base;
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+        }
+
+        &.search-item--list .search-item-label {
+            background: transparent;
+            color: $color-secondary;
+            padding: 0.2rem 0;
+            border-radius: $radius-none;
+            border-bottom: 1px solid $color-secondary;
+            font-size: 0.9rem;
+            cursor: zoom-in;
+        }
+    }
+}
+
+@media screen and (max-width: $screen-mobile-width) {
+    .search-item {
+        padding: 0.7rem;
+
+        .search-item-header {
+            gap: 0.5rem;
+        }
+
+        .search-item-avatar,
+        .search-item-thumb {
+            width: 32px;
+            height: 32px;
+        }
+
+        .search-item-media {
+            height: 120px;
+        }
+
+        &.search-item--card {
+            padding: 0.8rem;
+
+            .search-item-avatar {
+                width: 40px;
+                height: 40px;
+            }
+
+            .search-item-media {
+                height: 150px;
+            }
+        }
+    }
+}

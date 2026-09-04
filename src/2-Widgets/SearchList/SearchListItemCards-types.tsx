@@ -27,6 +27,9 @@ export interface SearchItemCardProps {
     variant:SearchItemVariant;
     className?:string;
     onClick?:() => void;
+    // Bare renders no box of its own (display:contents) so a wrapped
+    // dashboard card keeps its exact original frame and flex behavior.
+    bare?:boolean;
     children:ReactNode;
 }
 

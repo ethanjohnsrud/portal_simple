@@ -5,6 +5,12 @@ export enum CardDisplay {
     DETAILED = 'DETAILED',
 }
 
+export enum SCROLL_DIRECTION {
+    HORIZONTAL = 'HORIZONTAL',
+    VERTICAL = 'VERTICAL',
+    GRID = 'GRID',
+}
+
 export const getEnvironment = ():ENVIRONMENT_TYPE => ENVIRONMENT_TYPE[process.env.REACT_APP_ENVIRONMENT as keyof typeof ENVIRONMENT_TYPE] || ENVIRONMENT_TYPE.DEVELOPMENT;
 
 export const assembleRequestBody = (EDIT_FIELDS:InputField[], inputMap:Map<string,any>):Object => {
