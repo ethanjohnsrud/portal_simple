@@ -1,0 +1,217 @@
+// COLORS
+$color-primary: #c51f1f;
+$color-primary-dark: #a91515;
+$color-primary-light: #fff1f1;
+
+$color-secondary: #55c5ed;
+$color-secondary-dark: #269ec9;
+$color-secondary-light: #eefaff;
+
+// Semantic
+$color-success: #55b979;
+$color-success-dark: #3d9c5f;
+$color-success-light: #edf9f1;
+
+$color-warning: #f5a623;
+$color-warning-dark: #d98b0b;
+$color-warning-light: #fff7e8;
+
+$color-danger: #c51f1f;
+$color-danger-dark: #a91515;
+$color-danger-light: #fff0f0;
+
+$color-info: #55c5ed;
+$color-info-dark: #003f89;
+$color-info-light: #eefaff;
+
+// Neutral
+$color-white: #ffffff;
+$color-black: #000000;
+
+$bg-page: #f5f5f7;
+$bg-surface: #ffffff;
+$bg-surface-hover: #fafafa;
+$bg-surface-muted: #f8f8f8;
+
+$color-text: #292929;
+$color-text-secondary: #666666;
+$color-text-muted: #999999;
+$color-text-light: #b5b5b5;
+$color-text-disabled: #c5c5c5;
+
+$color-border: #e5e5e5;
+$color-border-light: #eeeeee;
+$color-border-dark: #d5d5d5;
+
+$overlay: rgba(0, 0, 0, 0.7);
+$overlay-dark: rgba(0, 0, 0, 0.9);
+$overlay-light: rgba(255, 255, 255, 0.2);
+
+// TYPOGRAPHY
+$font-family-base: 'Roboto';
+$font-family-heading: 'Playfair Display';
+$font-family-title: 'EB Garamond';
+
+// Font sizes
+$font-size-2xs: 0.625rem;
+$font-size-xs: 0.6875rem;
+$font-size-sm: 0.75rem;
+$font-size-md: 0.875rem;
+$font-size-lg: 1rem;
+$font-size-xl: 1.125rem;
+$font-size-2xl: 1.25rem;
+$font-size-3xl: 1.5rem;
+$font-size-4xl: 1.75rem;
+$font-size-5xl: 2rem;
+$font-size-6xl: 2.25rem;
+
+// Line heights
+$line-height-none: 1;
+$line-height-tight: 1.2;
+$line-height-snug: 1.35;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.65;
+
+// BORDER
+$border-width: 1px;
+$border-width-thick: 2px;
+
+$border-style: solid;
+
+$border-color: $color-border;
+$border-color-light: $color-border-light;
+$border-color-dark: $color-border-dark;
+
+// BORDER RADIUS
+$radius-none: 0;
+$radius-xs: 4px;
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-2xl: 20px;
+$radius-3xl: 24px;
+$radius-pill: 999px;
+$radius-circle: 50%;
+
+// SHADOWS
+$shadow-none: none;
+$shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.04);
+$shadow-sm: 0 1px 5px rgba(0, 0, 0, 0.05);
+$shadow-card: 0 2px 10px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.10);
+$shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.14);
+
+// Inputs
+$input-height-sm: 30px;
+$input-height-md: 38px;
+$input-height-lg: 44px;
+
+// Avatar
+$avatar-xs: 20px;
+$avatar-sm: 28px;
+$avatar-md: 36px;
+$avatar-lg: 48px;
+$avatar-xl: 64px;
+
+$gradient-avatar-purple: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$gradient-avatar-green: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+// Chart
+$chart-bar: #93c5fd;
+$chart-bar-highlight: #3b82f6;
+
+// Tag palette
+$tag-bg-muted: #ececec;
+$tag-bg-pink: #fce4ec;
+$tag-color-pink: #b12020;
+$tag-bg-blue: #e0f2fb;
+$tag-color-blue: #003f89;
+$tag-bg-yellow: #fff8e1;
+$tag-color-yellow: #b36b00;
+$tag-bg-orange: #fdebd0;
+$tag-color-orange: #e67e22;
+$tag-bg-sky: #d6eaf8;
+$tag-color-sky: #2980b9;
+$tag-bg-teal: #e8f8f5;
+$tag-color-teal: #1abc9c;
+$tag-bg-red: #fce4ec;
+$tag-color-red: #c0392b;
+$tag-bg-amber: #fef9e7;
+$tag-color-amber: #b36b00;
+$tag-bg-purple: #e8daef;
+$tag-color-purple: #7d3c98;
+
+// Icon
+$icon-xs: 12px;
+$icon-sm: 16px;
+$icon-md: 20px;
+$icon-lg: 24px;
+$icon-xl: 32px;
+
+// TRANSITIONS
+$transition-fast: 120ms ease;
+$transition-normal: 200ms ease;
+$transition-slow: 300ms ease;
+
+// Z-INDEX
+$z-dropdown: 100;
+$z-sticky: 200;
+$z-fixed: 300;
+$z-modal-backdrop: 400;
+$z-modal: 500;
+$z-tooltip: 600;
+
+
+// Flex
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+
+// Surface / Card
+@mixin surface(
+  $background: $bg-surface,
+  $radius: $radius-lg,
+  $shadow: $shadow-card
+) {
+  background: $background;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+@mixin border(
+  $color: $border-color,
+  $width: $border-width
+) {
+  border: $width $border-style $color;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+}

@@ -15,6 +15,7 @@ import { ProfileImage } from '../2-Widgets/ImageWidgets';
 import { SAMPLE_PROFILE_RESPONSE } from '../0-Assets/sample-user-response';
 
 import '../2-Widgets/Form/form.scss';
+import './UserEditPage.scss';
 
 
 const DEFAULT_DISPLAY_TITLE_LIST:string[] = ['Contacts', 'Partners', 'Circles', 'Prayer Request'];

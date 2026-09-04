@@ -1,14 +1,22 @@
 import React, { ReactElement, useEffect, useLayoutEffect, useState } from 'react';
 import { SearchListKey, SearchListValue, SHOW_TITLE_OPTIONS, SHOW_TITLE_OPTIONS_ADMIN } from './searchList-types';
 import SearchDetail, { SearchType, SearchTypeInfo, DisplayItemType, ListItemTypesEnum, LabelListItem } from '../../0-Assets/field-sync/input-config-sync/search-config';
-import { CircleAnnouncementItem, CircleEventItem, CircleItem, ContentArchiveItem, LabelItem, PartnerItem, PrayerRequestCommentItem, PrayerRequestItem, ProfileItem } from './SearchListItemCards';
+import { LabelItem } from './Items/LabelItem/LabelItem';
+import { ProfileItem } from './Items/ProfileItem/ProfileItem';
+import { PartnerItem } from './Items/PartnerItem/PartnerItem';
+import { CircleItem } from './Items/CircleItem/CircleItem';
+import { CircleAnnouncementItem } from './Items/CircleAnnouncementItem/CircleAnnouncementItem';
+import { CircleEventItem } from './Items/CircleEventItem/CircleEventItem';
+import { PrayerRequestItem } from './Items/PrayerRequestItem/PrayerRequestItem';
+import { PrayerRequestCommentItem } from './Items/PrayerRequestCommentItem/PrayerRequestCommentItem';
+import { ContentArchiveItem } from './Items/ContentArchiveItem/ContentArchiveItem';
 import { CircleAnnouncementListItem, CircleEventListItem, CircleListItem } from '../../0-Assets/field-sync/api-type-sync/circle-types';
 import { ContentListItem } from '../../0-Assets/field-sync/api-type-sync/content-types';
 import { PrayerRequestCommentListItem, PrayerRequestListItem } from '../../0-Assets/field-sync/api-type-sync/prayer-request-types';
 import { PartnerListItem, ProfileListItem } from '../../0-Assets/field-sync/api-type-sync/profile-types';
 
 import './searchList.scss';
-import './searchListItemCards.scss';
+import './SearchItemCard/searchItemCard.scss';
 
 
 const SearchList = ({...props}:{key:any, displayMap:Map<SearchListKey, SearchListValue[]>, defaultDisplayTitleKeySearch?:string, defaultDisplayTitleList?:string[], headerChildren?:ReactElement[], footerChildren?:ReactElement[]}) => {

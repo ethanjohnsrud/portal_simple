@@ -1,5 +1,5 @@
 import PROFILE_DEFAULT from '../0-Assets/default-images/profile-default.png';
-import type { CircleAnnouncementListItem, CircleEventListItem, CircleListItem } from '../0-Assets/field-sync/api-type-sync/circle-types';
+import type { AnnouncementListItem, CircleAnnouncementListItem, CircleEventListItem, CircleListItem } from '../0-Assets/field-sync/api-type-sync/circle-types';
 import type { ContentListItem } from '../0-Assets/field-sync/api-type-sync/content-types';
 import type { PrayerRequestCommentListItem, PrayerRequestListItem } from '../0-Assets/field-sync/api-type-sync/prayer-request-types';
 import type { PartnerListItem, ProfileListItem, ProfileResponse } from '../0-Assets/field-sync/api-type-sync/profile-types';
@@ -7,6 +7,7 @@ import { CircleStatusEnum } from '../0-Assets/field-sync/input-config-sync/circl
 import { ContentSourceEnum, ContentTypeEnum } from '../0-Assets/field-sync/input-config-sync/content-field-config';
 import { PrayerRequestTagEnum } from '../0-Assets/field-sync/input-config-sync/prayer-request-field-config';
 import { GenderEnum, ModelSourceEnvironmentEnum, PartnerStatusEnum, RoleEnum } from '../0-Assets/field-sync/input-config-sync/profile-field-config';
+import { AnnouncementType } from '../0-Assets/field-sync/api-type-sync/utility-types';
 import { getFutureDate } from '../1-Utilities/dateFormat';
 
 
@@ -109,35 +110,39 @@ export const CIRCLE_4:CircleListItem = {
     status: CircleStatusEnum.MEMBER,
 };
 
-//For now reuse CircleAnnouncementListItem
-const ACCOUNT_ANNOUNCEMENTS:CircleAnnouncementListItem[] = [
+const ACCOUNT_ANNOUNCEMENTS:AnnouncementListItem[] = [
     {
         announcementID: 1,
-        circleID: -1,
         message: 'Your account has been reported. While under review some features may be restricted.',
         startDate: getFutureDate(new Date(), -2).toISOString(),
         endDate: getFutureDate(new Date(), 28).toISOString(),
+        dismissible: false,
+        type: AnnouncementType.IMMEDIATE,
     },
     {
         announcementID: 2,
-        circleID: -1,
         message: 'Please verify your email to access all features.',
         startDate: getFutureDate(new Date(), -1).toISOString(),
         endDate: getFutureDate(new Date(), 29).toISOString(),
+        dismissible: true,
+        type: AnnouncementType.ACTION_REQUIRED,
     },
     {
         announcementID: 3,
-        circleID: -1,
         message: 'Some account features remain restricted while the moderation review is active.',
         startDate: getFutureDate(new Date(), -3).toISOString(),
         endDate: getFutureDate(new Date(), 27).toISOString(),
+        dismissible: true,
+        type: AnnouncementType.IMPORTANT,
     },
     {
         announcementID: 4,
-        circleID: -1,
         message: 'Review your profile preferences to keep notifications and privacy settings current.',
         startDate: getFutureDate(new Date(), -4).toISOString(),
         endDate: getFutureDate(new Date(), 26).toISOString(),
+        dismissible: true,
+        type: AnnouncementType.ACTION_REQUIRED,
+        actionRoute: '/portal/profile',
     },
 ];
 
@@ -181,23 +186,23 @@ export const PARTNER_CARD_ACTIONS:SimpleActionReference[] = [
 const CIRCLES:CircleListItem[] = [CIRCLE_1, CIRCLE_2, CIRCLE_3, CIRCLE_4];
 
 const CIRCLE_INVITES:CircleListItem[] = [
-    { ...CIRCLE_1, status: CircleStatusEnum.INVITE },
     { ...CIRCLE_2, status: CircleStatusEnum.INVITE },
+    { ...CIRCLE_1, status: CircleStatusEnum.INVITE },
     { ...CIRCLE_3, status: CircleStatusEnum.INVITE },
     { ...CIRCLE_4, status: CircleStatusEnum.INVITE },
 ];
 
 const CIRCLE_REQUESTS:CircleListItem[] = [
-    { ...CIRCLE_1, status: CircleStatusEnum.REQUEST },
-    { ...CIRCLE_2, status: CircleStatusEnum.REQUEST },
     { ...CIRCLE_3, status: CircleStatusEnum.REQUEST },
     { ...CIRCLE_4, status: CircleStatusEnum.REQUEST },
+    { ...CIRCLE_1, status: CircleStatusEnum.REQUEST },
+    { ...CIRCLE_2, status: CircleStatusEnum.REQUEST },
 ];
 
 export const CIRCLE_CARD_ACTIONS:SimpleActionReference[] = [
     { referenceID: CIRCLE_1.circleID, action: SIMPLE_ACTIONS.JOIN },
     { referenceID: CIRCLE_2.circleID, action: SIMPLE_ACTIONS.JOIN },
-    { referenceID: CIRCLE_3.circleID, action: SIMPLE_ACTIONS.SEARCH_NEW_CIRCLE },
+    { referenceID: CIRCLE_3.circleID, action: SIMPLE_ACTIONS.JOIN },
     { referenceID: CIRCLE_4.circleID, action: SIMPLE_ACTIONS.JOIN },
 ];
 
@@ -205,7 +210,7 @@ const CIRCLE_ANNOUNCEMENTS:CircleAnnouncementListItem[] = [
     {
         announcementID: 301,
         circleID: CIRCLE_1.circleID,
-        message: "Welcome to our team! We're excited to have a new member joining us.",
+        message: 'Welcome to our team! We\'re excited to have a new member joining us.',
         startDate: getFutureDate(new Date(), -8).toISOString(),
         endDate: getFutureDate(new Date(), 6).toISOString(),
     },

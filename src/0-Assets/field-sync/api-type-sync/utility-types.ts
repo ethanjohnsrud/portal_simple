@@ -32,7 +32,7 @@ export interface DatabaseTableUsage {
 export interface DatabaseUserStats extends DatabaseTableUsage {
     emailVerified:number,
     walkLevelMap:Record<number, number>,
-    roleMap:Record<RoleEnum, number>,
+    roleMap:Partial<Record<RoleEnum, number>>,
     unassignedUsers:number,
 }
 
@@ -41,6 +41,15 @@ export type LogDailyTrend = {
     total:number,
     unique:number,
     burstEvents:number
+}
+
+export enum AnnouncementType {
+    IMMEDIATE = 'IMMEDIATE',
+    IMPORTANT = 'IMPORTANT',
+    ACTION_REQUIRED = 'ACTION_REQUIRED',
+    ACTION_RECOMMENDED = 'ACTION_RECOMMENDED',
+    INFORMATION = 'INFORMATION',
+    OPTIONAL = 'OPTIONAL',
 }
 
 export interface DatabasePartnershipStats {

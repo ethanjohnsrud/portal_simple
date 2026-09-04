@@ -1,5 +1,6 @@
-import React from 'react';
-import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { FiMenu as MenuIcon, FiX as CloseIcon } from 'react-icons/fi';
 import { makeDisplayText } from '../0-Assets/field-sync/input-config-sync/inputField';
 import Dashboard from '../10-Dashboard/Dashboard';
 import UserEditPage from '../11-Models/UserEditPage';
@@ -14,6 +15,10 @@ const PROFILE_ROUTE = '/portal/edit/profile/1';
 
 const AppContent = () => {
     const navigate = useNavigate();
+    const location = useLocation();
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+    useEffect(() => setIsMobileMenuOpen(false), [location.pathname]);
 
     const menuPages = [
         { label: 'Dashboard', route: '/portal/dashboard', activeIcon: DASHBOARD_ICON, inactiveIcon: DASHBOARD_ICON },
@@ -23,6 +28,40 @@ const AppContent = () => {
     return (
         <div id='app'>
             <div id='app-navigation'>
+                <button
+                    id='mobile-menu-bar'
+                    type='button'
+                    aria-label='Menu'
+                    aria-expanded={isMobileMenuOpen}
+                >
+                    <ImageWidget className='mobile-logo' defaultImage={ImageDefaultEnum.LOGO} />
+                    <span id='menu-close-button' onClick={() => setIsMobileMenuOpen(prev => !prev)}>
+                        {isMobileMenuOpen
+                            ? <CloseIcon className='mobile-menu-icon' />
+                            : <ProfileImage defaultSrc={PROFILE_ICON_ACTIVE} />
+                        }
+                    </span>
+                </button>
+
+                {isMobileMenuOpen && (
+                    <>
+                        <div id='absolute-wrapper' onClick={() => setIsMobileMenuOpen(false)} />
+                        <div id='profile-menu'>
+                            {menuPages.map((page) => (
+                                <NavLink key={page.route} to={page.route} className={({ isActive }) => `${isActive ? 'active ' : ''}page`} onClick={() => setIsMobileMenuOpen(false)}>
+                                    {({ isActive }) => (
+                                        <>
+                                            <img className={`page-icon active-icon ${isActive ? '' : 'hide'}`} src={page.activeIcon} alt='' />
+                                            <img className={`page-icon inactive-icon ${isActive ? 'hide' : ''}`} src={page.inactiveIcon} alt='' />
+                                            <label className='page-label'>{page.label}</label>
+                                        </>
+                                    )}
+                                </NavLink>
+                            ))}
+                        </div>
+                    </>
+                )}
+
                 <Link to='/portal/dashboard' style={{ textDecoration: 'none' }}>
                     <div id='logo-box' className='page'>
                         <ImageWidget defaultImage={ImageDefaultEnum.LOGO} />

@@ -1,6 +1,6 @@
 /************* ONLY DEPENDENCIES FROM DIRECTORY: /field-sync/ *************/
 import { GenderEnum, ModelSourceEnvironmentEnum, PartnerStatusEnum, RoleEnum } from '../input-config-sync/profile-field-config'
-import { CircleAnnouncementListItem, CircleEventListItem, CircleListItem } from './circle-types'
+import { AnnouncementListItem, CircleAnnouncementListItem, CircleEventListItem, CircleListItem } from './circle-types'
 import { ContentListItem } from './content-types';
 import { PrayerRequestCommentListItem, PrayerRequestListItem } from './prayer-request-types'
 
@@ -56,7 +56,7 @@ export interface ProfileResponse extends ProfileListItem {
     modifiedDT: string,
 
     userRoleList: RoleEnum[],
-    announcementList?: CircleAnnouncementListItem[],
+    announcementList?: AnnouncementListItem[],
     eventList?: CircleEventListItem[],
     circleList?: CircleListItem[],
     circleInviteList?: CircleListItem[],

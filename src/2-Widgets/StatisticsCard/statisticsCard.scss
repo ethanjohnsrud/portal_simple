@@ -1,0 +1,47 @@
+@import '../../index.scss';
+
+.statistics-card {
+    @include surface($bg-surface, $radius-md, $shadow-sm);
+    padding: 20px;
+
+    .section-title {
+        font-family: $font-family-heading;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: $color-primary;
+        margin: 0 0 15px 0;
+    }
+
+    .statistics-list {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid $color-border;
+        border-radius: $radius-md;
+        overflow: hidden;
+        padding: 8px;
+        background-color: $bg-page;
+    }
+
+    .statistic-item {
+        @include flex-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid $color-border;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .statistic-label {
+            font-size: 0.875rem;
+            color: $color-text-muted;
+        }
+
+        .statistic-value {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: $color-text;
+            text-align: right;
+        }
+    }
+}

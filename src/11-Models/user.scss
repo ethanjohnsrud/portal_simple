@@ -1,16 +1,16 @@
 @import '../index.scss';
 
 .public-floating-popup-page {
-    background-color: $gray-dark;
-    border-radius: 0;
+    background-color: $color-text;
+    border-radius: $radius-none;
 
     #popup-wrapper {
         z-index: 10;
     }
 
     #shape-rectangle {
-        background-color: $red;
-        border-radius: 0;
+        background-color: $color-primary;
+        border-radius: $radius-none;
         position: absolute;
         z-index: 2;
         top: 0;
@@ -34,9 +34,9 @@
             
 
             path {
-                stroke: white;
+                stroke: $color-white;
                 stroke-width: 1px;
-                fill: $red;
+                fill: $color-primary;
             }
         }
     }
@@ -55,7 +55,7 @@
 
     h1 {
         font-size: 2rem;
-        color: $blue;
+        color: $color-secondary;
         white-space: auto;
     }
 }
@@ -93,7 +93,7 @@
         .contract {
             margin: 1.5rem;
             text-align: center;
-            line-height: 1.5;
+            line-height: $line-height-normal;
             overflow-y: scroll;
         }
     }    

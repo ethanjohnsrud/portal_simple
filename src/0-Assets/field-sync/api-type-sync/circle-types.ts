@@ -3,6 +3,7 @@
 import { CircleStatusEnum } from '../input-config-sync/circle-field-config'
 import { PrayerRequestListItem } from './prayer-request-types'
 import { ProfileListItem } from './profile-types'
+import { AnnouncementType } from './utility-types'
 
 /***********************************************************************
 *                   CIRCLE TYPES                                       *
@@ -35,6 +36,8 @@ export interface AnnouncementListItem {
     startDate?: string,
     endDate?: string, 
     actionRoute?: string,
+    dismissible?: boolean,
+    type: AnnouncementType
 };
 
 export interface CircleEventListItem {

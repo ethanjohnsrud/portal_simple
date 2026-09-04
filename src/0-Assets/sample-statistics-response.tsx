@@ -1,5 +1,5 @@
 import { getFutureDate } from "../1-Utilities/dateFormat";
-import { AdminStatsResponse } from "./field-sync/api-type-sync/utility-types.mjs";
+import { AdminStatsResponse } from "./field-sync/api-type-sync/utility-types";
 import { ENVIRONMENT_TYPE } from "./field-sync/input-config-sync/inputField";
 import { ModelSourceEnvironmentEnum, RoleEnum } from "./field-sync/input-config-sync/profile-field-config";
 
@@ -79,6 +79,8 @@ export const STATISTICS_RESPONSE:AdminStatsResponse = {
             [RoleEnum.DEMO_USER]: 47,
             [RoleEnum.USER]: 84,
             [RoleEnum.TEST_USER]: 52,
+            [RoleEnum.DEVELOPER]: 6,
+            [RoleEnum.CONTENT_APPROVER]: 9,
             [RoleEnum.ADMIN]: 18,
         },
         unassignedUsers: 56,

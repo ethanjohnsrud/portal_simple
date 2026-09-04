@@ -1,0 +1,141 @@
+@import '../../../../index.scss';
+
+.dashboard-list {
+    .comment-item {
+        border-radius: $radius-lg;
+        padding: 14px 16px;
+        box-shadow: $shadow-card;
+    }
+
+    .comment-thread {
+        display: flex;
+        gap: 5px;
+
+        .thread-arrow {
+            position: relative;
+            flex-shrink: 0;
+            width: 2px;
+    
+            // Vertical connector drops from the tail, down to the reply avatar's center
+            &::before {
+                content: '';
+                position: absolute;
+                top: 10px;
+                width: 2px;
+                bottom: 10px;
+                background: $color-secondary;
+            }
+    
+            // Horizontal line across the top, with an arrowhead on its right end
+            &::after {
+                content: '';
+                position: absolute;
+                top: 10px;
+                width: 18px;
+                height: 2px;
+                background: $color-secondary;
+            }
+    
+            .thread-arrow-head {
+                position: absolute;
+                top: 7px;
+                left: 10px;
+                width: 8px;
+                height: 8px;
+                border-top: 2px solid $color-secondary;
+                border-right: 2px solid $color-secondary;
+                transform: rotate(45deg);
+            }
+        }
+
+        .thread-body {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+
+            .thread-top {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-left: 15px;
+        
+                .prayer-request-title {
+                    color: $color-secondary;
+                    font-size: 0.875rem;
+                    font-weight: 600;
+                    text-decoration: none;
+        
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+        
+                .comment-date {
+                    margin-left: auto;
+                    font-size: 0.75rem;
+                    color: $color-text-muted;
+                    white-space: nowrap;
+                    padding-top: 2px;
+                }
+            }
+        
+            .thread-bottom {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+        
+                .comment-message {
+                    font-size: 0.8125rem;
+                    color: $color-text-muted;
+                    line-height: $line-height-normal;
+                    margin: 0;
+                    @include line-clamp(2);
+        
+                    .commenter-name {
+                        font-weight: 700;
+                        color: $color-text-secondary;
+                        font-size: 0.8125rem;
+                    }
+                }
+            }
+        
+            .comment-avatar {
+                border-radius: $radius-circle;
+                object-fit: cover;
+                flex-shrink: 0;
+            }
+        
+            .comment-avatar--top {
+                width: 25px;
+                height: 25px;
+            }
+        
+            .comment-avatar--bottom {
+                width: 36px;
+                height: 36px;
+            }
+        }
+    
+    }
+
+
+    @media screen and (max-width: $screen-tablet-width) {
+        .comment-item {
+            flex-shrink: 0;
+            width: 320px;
+        }
+    }
+
+    @media screen and (max-width: $screen-mobile-width) {
+        .comment-item {
+            width: 100%;
+        }
+
+        .thread-top,
+        .thread-bottom {
+            gap: 8px;
+        }
+    }
+}
